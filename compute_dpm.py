@@ -228,6 +228,23 @@ def main():
         b = np.zeros(n)
         bsum = np.zeros((n_p, len(BOX)))
         bmin = np.zeros(n_p)
+        # veterans start from their decayed box score before 2019-20 (compute_dpm_history.py)
+        try:
+            sp = os.path.join(tmp, "dpm_box_state.parquet")
+            s3.download_file(bucket, "v2/models/dpm_box_state.parquet", sp)
+            seeded = 0
+            for row in duckdb.connect().execute(
+                    "SELECT player_id, as_of, box_minutes, %s FROM read_parquet(?)" % ", ".join(BOX), [sp]).fetchall():
+                j = index.get(row[0])
+                if j is None:
+                    continue
+                f = (0.5 ** (1.0 / HALF_LIFE_BOX)) ** max(0, (days[0] - row[1]).days)
+                bsum[j] = np.array(row[3:], dtype=float) * f
+                bmin[j] = row[2] * f
+                seeded += 1
+            print("  %d players start from their pre-2019 box score" % seeded)
+        except Exception as e:
+            print("  no pre-2019 box state (%s) — run compute_dpm_history.py for whole careers" % str(e).split("\n")[0])
         box_by_day = {}
         for r in box:
             box_by_day.setdefault(r[2], []).append(r)
@@ -304,8 +321,16 @@ def main():
                 f.write("player_id,date,season,dpm,o_dpm,d_dpm,box,box_minutes\n")
                 for r in out:
                     f.write("%s,%s,%s,%s,%s,%s,%s,%s\n" % r)
-            duckdb.connect().execute("COPY (SELECT * FROM read_csv_auto('%s', header=true)) TO '%s' "
-                                     "(FORMAT PARQUET, COMPRESSION ZSTD)" % (jl, path))
+            hist = ""
+            try:
+                hp = os.path.join(tmp, "dpm_history.parquet")
+                s3.download_file(bucket, "v2/models/dpm_history.parquet", hp)
+                hist = " UNION ALL BY NAME SELECT * FROM read_parquet('%s')" % hp
+            except Exception:
+                print("  no dpm_history.parquet — lineup seasons only")
+            duckdb.connect().execute("COPY (SELECT player_id, CAST(date AS DATE) AS date, season, dpm, o_dpm, d_dpm, "
+                                     "box, box_minutes FROM read_csv_auto('%s', header=true)%s) TO '%s' "
+                                     "(FORMAT PARQUET, COMPRESSION ZSTD)" % (jl, hist, path))
             s3.upload_file(path, bucket, "v2/models/dpm.parquet")
             print("\n  v2/models/dpm.parquet: %d rows" % len(out))
             c = duckdb.connect()
@@ -319,7 +344,8 @@ def main():
             s3.upload_file(sp, bucket, "v2/models/dpm_season.parquet")
             print("  v2/models/dpm_season.parquet written")
             latest = max(r[1] for r in out)
-            who = sorted({r[0] for r in out if not a.recent or (latest - r[1]).days <= 4})
+            who = (sorted({r[0] for r in out if (latest - r[1]).days <= 4}) if a.recent
+                   else [p for (p,) in c.execute("SELECT DISTINCT player_id FROM d ORDER BY 1").fetchall()])
             pp = os.path.join(tmp, "one.parquet")
             for i, pid in enumerate(who):
                 c.execute("COPY (SELECT date, season, dpm, o_dpm, d_dpm, box FROM d WHERE player_id = ? "
