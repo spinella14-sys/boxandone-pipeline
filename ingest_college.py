@@ -668,6 +668,33 @@ def cmd_export(seasons, recent=False, merge=None):
             s3.upload_file(out, bucket, "%s/teams.parquet" % PREFIX)
 
 
+def cmd_conferences():
+    """Every Division I conference's name, by the id ESPN puts on each team."""
+    s3, bucket = s3c()
+    out = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            gid = node.get("groupId") or node.get("id")
+            name = node.get("name")
+            if gid and name and str(gid) not in ("50", "51") and "Division" not in name:
+                out[str(gid)] = {"conference_id": str(gid), "name": name,
+                                 "short_name": node.get("shortName") or node.get("abbreviation") or name}
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+    walk(get_json("%s/groups" % ESPN) or {})
+    if not out:
+        print("  no conference list came back — nothing written")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        r2_put_rows(s3, bucket, "%s/conferences.parquet" % PREFIX, list(out.values()),
+                    [("conference_id", "VARCHAR"), ("name", "VARCHAR"), ("short_name", "VARCHAR")], tmp)
+    print("  %d conferences: %s" % (len(out), ", ".join(sorted(v["short_name"] for v in out.values()))))
+
+
 # ---------------------------------------------------------------------------
 
 def cmd_sample(game):
@@ -696,7 +723,7 @@ def cmd_sample(game):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "resolve", "export", "nightly", "sample"])
+    ap.add_argument("cmd", choices=["fetch", "resolve", "export", "nightly", "sample", "conferences"])
     ap.add_argument("--season")
     ap.add_argument("--seasons")
     ap.add_argument("--recent", action="store_true")
@@ -705,6 +732,8 @@ def main():
     cur = current_season()
     if a.cmd == "sample":
         return cmd_sample(a.game)
+    if a.cmd == "conferences":
+        return cmd_conferences()
     if a.cmd == "fetch":
         for s in seasons_from(a.seasons or a.season or cur):
             cmd_fetch(s, a.recent)
@@ -713,6 +742,10 @@ def main():
     elif a.cmd == "export":
         cmd_export(seasons_from(a.seasons or a.season or cur), a.recent)
     elif a.cmd == "nightly":
+        try:
+            cmd_conferences()
+        except Exception as e:
+            print("  conferences skipped: %s" % e)
         cmd_fetch(cur, recent=True)
         # seasons a backfill has added since the last night are resolved and
         # exported whole, once; after that only this season is touched
