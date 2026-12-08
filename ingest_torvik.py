@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""
+ingest_torvik.py — Barttorvik's season stats for every Division I player.
+
+Barttorvik (barttorvik.com) publishes each season's player stats as a CSV,
+2007-08 on: tempo-free rates, offensive rating, usage, class, height,
+hometown, and his BPM family. They sit beside our own ESPN box scores; the
+value is what we don't compute ourselves yet — opponent-adjusted ratings and
+the bio fields (class year above all).
+
+Barttorvik refuses GitHub's machines, so this runs from the Mac: inside the
+Mac nightly, and by hand. A run from GitHub notices the refusal and skips.
+
+The CSV has no header row. The first 34 columns are named here (checked
+against real rows); the rest are kept as c34, c35, … until `columns` has
+shown what they hold.
+
+Players are matched to ours through the season's college player totals
+(ingest_college.py export): his name within his team, else his name alone if
+only one player that season has it. A season is re-matched every run, so a
+season the college nightly has not resolved yet matches once it has.
+
+    python3 ingest_torvik.py run                         # this season (the nightly step)
+    python3 ingest_torvik.py run --seasons 2008-09:2026-27
+    python3 ingest_torvik.py columns --season 2024-25    # every column for a few known players
+
+Writes v2/college/torvik/{season}.parquet.
+"""
+import argparse
+import csv
+import io
+import os
+import sys
+import tempfile
+
+HOME = os.environ.get("BOXANDONE_HOME", os.path.expanduser("~/boxandone"))
+sys.path.insert(0, HOME)
+os.chdir(HOME)
+import ingest_college as C  # noqa: E402
+
+URL = "https://barttorvik.com/getadvstats.php?year=%d&csv=1"
+FIRST = "2008-09"
+
+NAMED = [("name", "VARCHAR"), ("team", "VARCHAR"), ("conf", "VARCHAR"), ("gp", "INTEGER"),
+         ("min_pct", "DOUBLE"), ("ortg", "DOUBLE"), ("usg", "DOUBLE"), ("efg", "DOUBLE"), ("ts", "DOUBLE"),
+         ("orb_pct", "DOUBLE"), ("drb_pct", "DOUBLE"), ("ast_pct", "DOUBLE"), ("tov_pct", "DOUBLE"),
+         ("ftm", "INTEGER"), ("fta", "INTEGER"), ("ft_pct", "DOUBLE"), ("fg2m", "INTEGER"), ("fg2a", "INTEGER"),
+         ("fg2_pct", "DOUBLE"), ("fg3m", "INTEGER"), ("fg3a", "INTEGER"), ("fg3_pct", "DOUBLE"),
+         ("blk_pct", "DOUBLE"), ("stl_pct", "DOUBLE"), ("ftr", "DOUBLE"), ("class", "VARCHAR"),
+         ("height", "VARCHAR"), ("jersey", "VARCHAR"), ("porpag", "DOUBLE"), ("adj_oe", "DOUBLE"),
+         ("pfr", "DOUBLE"), ("year", "INTEGER"), ("torvik_id", "VARCHAR"), ("hometown", "VARCHAR")]
+WIDTH = 90          # raw columns kept past the named ones, up to this many in all
+EXTRA = [("player_id", "VARCHAR"), ("espn_id", "VARCHAR"), ("matched", "VARCHAR"), ("season", "VARCHAR"),
+         ("height_in", "INTEGER")]
+COLS = NAMED + [("c%d" % i, "VARCHAR") for i in range(len(NAMED), WIDTH)] + EXTRA
+
+
+def fetch(year):
+    from curl_cffi import requests as cr
+    try:
+        r = cr.get(URL % year, impersonate="chrome", timeout=60)
+    except Exception as e:
+        return None, "failed: %s" % str(e)[:80]
+    if r.status_code != 200:
+        return None, "HTTP %s" % r.status_code
+    if "<html" in r.text[:500].lower():
+        return None, "an HTML page, not CSV"
+    return list(csv.reader(io.StringIO(r.text))), None
+
+
+def inches(h):
+    try:
+        f, i = str(h).split("-")
+        return int(f) * 12 + int(i)
+    except Exception:
+        return None
+
+
+def to_rows(raw, season):
+    out = []
+    for vals in raw:
+        if len(vals) < len(NAMED):
+            continue
+        r = {}
+        for i, v in enumerate(vals[:WIDTH]):
+            key = NAMED[i][0] if i < len(NAMED) else "c%d" % i
+            r[key] = v.strip() if isinstance(v, str) else v
+        for k, t in NAMED:
+            if t in ("INTEGER", "DOUBLE"):
+                v = C.num(r.get(k))
+                r[k] = None if v is None else (int(v) if t == "INTEGER" else float(v))
+        r["season"] = season
+        r["height_in"] = inches(r.get("height"))
+        out.append(r)
+    return out
+
+
+def team_key(s):
+    """A team name reduced to the words that tell teams apart (Barttorvik writes "St.", "N.C.")."""
+    s = str(s or "").replace("St.", "State").replace("N.C.", "NC").replace("Connecticut", "UConn")
+    return C.school_tokens(s)
+
+
+def match(rows, season, s3, bucket, tmp):
+    """Fill player_id / espn_id from that season's college player totals."""
+    ps = C.r2_rows(s3, bucket, "%s/seasons/%s/player_season.parquet" % (C.PREFIX, season), tmp)
+    if not ps:
+        return 0
+    by_name = {}
+    for p in ps:
+        if p.get("player_id"):
+            by_name.setdefault(C.norm(p.get("name")), []).append(p)
+    n = 0
+    for r in rows:
+        cands = by_name.get(C.norm(r.get("name")), [])
+        pick, how = None, None
+        if cands:
+            tk = team_key(r.get("team"))
+            same = [p for p in cands if tk and (tk <= team_key(p.get("team")) or team_key(p.get("team")) <= tk)]
+            if len(same) == 1:
+                pick, how = same[0], "team"
+            elif len({p["player_id"] for p in cands}) == 1:
+                pick, how = cands[0], "name"
+        r["player_id"] = pick and pick["player_id"]
+        r["espn_id"] = pick and pick.get("espn_id")
+        r["matched"] = how
+        n += bool(pick)
+    return n
+
+
+def cmd_run(seasons):
+    s3, bucket = C.s3c()
+    with tempfile.TemporaryDirectory() as tmp:
+        for s in seasons:
+            raw, why = fetch(int(s[:4]) + 1)
+            key = "%s/torvik/%s.parquet" % (C.PREFIX, s)
+            if raw is None:
+                # Barttorvik refused (GitHub's machines are refused): re-match what we hold, if anything
+                rows = C.r2_rows(s3, bucket, key, tmp)
+                if not rows:
+                    print("  %s: Barttorvik %s — skipped" % (s, why))
+                    continue
+                print("  %s: Barttorvik %s — re-matching the %d rows held" % (s, why, len(rows)))
+            else:
+                rows = to_rows(raw, s)
+            n = match(rows, s, s3, bucket, tmp)
+            C.r2_put_rows(s3, bucket, key, rows, COLS, tmp)
+            print("  %s: %d players, %d matched to ours%s" % (s, len(rows), n,
+                  "" if n else " (the college nightly hasn't exported this season yet)"))
+
+
+def cmd_columns(season):
+    raw, why = fetch(int(season[:4]) + 1)
+    if raw is None:
+        sys.exit("  Barttorvik %s" % why)
+    want = ["cooper flagg", "johni broome", "walter clayton", "zach edey", "ryan kalkbrenner"]
+    shown = 0
+    for vals in raw:
+        if any(w in C.norm(vals[0]) for w in want):
+            print("\n  %s, %s — %d columns" % (vals[0], vals[1], len(vals)))
+            for i, v in enumerate(vals):
+                print("    %2d  %-10s %s" % (i, NAMED[i][0] if i < len(NAMED) else "", v))
+            shown += 1
+            if shown == 2:
+                break
+    if not shown:
+        print("  none of the sample players in %s; first row:" % season)
+        for i, v in enumerate(raw[0]):
+            print("    %2d  %s" % (i, v))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["run", "columns"])
+    ap.add_argument("--season")
+    ap.add_argument("--seasons")
+    a = ap.parse_args()
+    if a.cmd == "columns":
+        return cmd_columns(a.season or "2024-25")
+    cmd_run(C.seasons_from(a.seasons or a.season or C.current_season()))
+
+
+if __name__ == "__main__":
+    main()

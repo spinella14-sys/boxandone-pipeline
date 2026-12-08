@@ -1,11 +1,3 @@
-3772.8s       867 transactions, 947 items
-3772.8s       331 player references not in the registry — mostly people who
-3772.8s       were signed and waived without ever playing a game.
-3773.3s  stats.nba.com reachable
-3773.3s  $ ingest_rosters.py build --season 2026-27
-3822.6s     fetching 30 rosters…
-3822.6s       522 players on rosters
-3822.6s       created  0 new players
 3822.6s       linked   0 to existing registry entries
 3822.6s       staged   0 for review
 3822.6s       roster   522 rows for 2026-11-10
@@ -4996,5 +4988,13 @@ already ran today — nothing to do
 ===== exit 0 =====
 
 ===== hourly 2026-12-07 21:37:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-07 22:37:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-07 23:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
 already ran today — nothing to do
 ===== exit 0 =====
