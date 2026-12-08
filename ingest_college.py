@@ -675,7 +675,7 @@ def cmd_conferences():
 
     def walk(node):
         if isinstance(node, dict):
-            gid = node.get("groupId") or node.get("id")
+            gid = node.get("groupId")          # conferences only; teams carry "id"
             name = node.get("name")
             if gid and name and str(gid) not in ("50", "51") and "Division" not in name:
                 out[str(gid)] = {"conference_id": str(gid), "name": name,
@@ -692,7 +692,8 @@ def cmd_conferences():
     with tempfile.TemporaryDirectory() as tmp:
         r2_put_rows(s3, bucket, "%s/conferences.parquet" % PREFIX, list(out.values()),
                     [("conference_id", "VARCHAR"), ("name", "VARCHAR"), ("short_name", "VARCHAR")], tmp)
-    print("  %d conferences: %s" % (len(out), ", ".join(sorted(v["short_name"] for v in out.values()))))
+    print("  %d conferences: %s" % (len(out), ", ".join("%s %s" % (k, v["short_name"])
+                                                          for k, v in sorted(out.items(), key=lambda x: int(x[0])))))
 
 
 # ---------------------------------------------------------------------------

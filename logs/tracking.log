@@ -1,37 +1,3 @@
-===== exit 0 =====
-
-===== tracking 2026-10-29 21:20:28 EDT (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-10-29 22:07:00 EDT (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 93 games to fetch
-      fetched 7 games
-  2026-27: 93 games with tracking, 3155 player-games, 19286 matchup pairs, 0 game pages written, 6 player-games without our id
-  2021-22: 387 of 1323 games to fetch
-      50/387
-      fetched 74 games
-  time's up — the next run carries on from here
-  2021-22: 1010 games with tracking, 25563 player-games, 185799 matchup pairs, 1010 game pages written, 3 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-10-29 23:07:00 EDT (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 93 games to fetch
-      fetched 7 games
-  2026-27: 93 games with tracking, 3155 player-games, 19286 matchup pairs, 0 game pages written, 6 player-games without our id
-  2021-22: 313 of 1323 games to fetch
-      50/313
-      fetched 74 games
-  time's up — the next run carries on from here
-  2021-22: 1084 games with tracking, 27493 player-games, 200177 matchup pairs, 1084 game pages written, 3 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-10-30 08:08:37 EDT (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 10 of 96 games to fetch
-      matchups 0012600067: Failed to perform, curl: (28) Connection timed out after 400
-      track 0012600066: Failed to perform, curl: (28) Connection timed out after 400
-      defense 0012600066: Failed to perform, curl: (28) Connection timed out after 520
-      defense 0012600066: Failed to perform, curl: (28) Resolving timed out after 7284
       defense 0012600066: Failed to perform, curl: (6) Could not resolve host: stats.n
       matchups 0012600066: Failed to perform, curl: (6) Could not resolve host: stats.n
       matchups 0012600066: Failed to perform, curl: (6) Could not resolve host: stats.n
@@ -4997,4 +4963,38 @@ boto3.exceptions.S3UploadFailedError: Failed to upload /Users/adamspinella/boxan
   2026-27: 8 of 354 games to fetch
       fetched 8 games
   2026-27: 354 games with tracking, 9970 player-games, 71178 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-07 07:07:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 15 of 361 games to fetch
+      fetched 15 games
+  2026-27: 361 games with tracking, 10114 player-games, 71178 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-07 08:13:45 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 15 of 361 games to fetch
+      track 0022601206: Failed to perform, curl: (28) Operation timed out after 2987
+      track 0022601206: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022601206: Failed to perform, curl: (6) Could not resolve host: stats.n
+      matchups 0022601209: Failed to perform, curl: (28) Operation timed out after 6527
+      matchups 0012600067: Failed to perform, curl: (28) Operation timed out after 1015
+      fetched 15 games
+  2026-27: 361 games with tracking, 10148 player-games, 72489 matchup pairs, 6 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-07 12:10:51 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 361 games to fetch
+      fetched 9 games
+  2026-27: 361 games with tracking, 10150 player-games, 72489 matchup pairs, 1 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-07 19:19:56 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 361 games to fetch
+      track 0012600067: Failed to perform, curl: (28) Connection timed out after 587
+      defense 0012600067: Failed to perform, curl: (28) Operation timed out after 7409
+      track 0012600066: Failed to perform, curl: (28) Operation timed out after 8827
+      matchups 0012600066: Failed to perform, curl: (28) Connection timed out after 118
+      defense 0012600009: Failed to perform, curl: (28) Operation timed out after 1045
+      fetched 8 games
+  2026-27: 361 games with tracking, 10150 player-games, 72489 matchup pairs, 0 game pages written, 33 player-games without our id
 ===== exit 0 =====
