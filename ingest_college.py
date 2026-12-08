@@ -673,9 +673,21 @@ def cmd_conferences():
     s3, bucket = s3c()
     out = {}
 
+    def conf_id(node):
+        if "location" in node or not (node.get("teams") or node.get("children") or node.get("groups")):
+            return None                        # a team, or a leaf that holds nothing
+        if node.get("groupId"):
+            return node["groupId"]
+        uid = str(node.get("uid") or "")
+        if "g:" in uid:
+            return uid.split("g:")[-1].split("~")[0]
+        return node.get("id")
+
+    raw = get_json("%s/groups" % ESPN) or {}
+
     def walk(node):
         if isinstance(node, dict):
-            gid = node.get("groupId")          # conferences only; teams carry "id"
+            gid = conf_id(node)
             name = node.get("name")
             if gid and name and str(gid) not in ("50", "51") and "Division" not in name:
                 out[str(gid)] = {"conference_id": str(gid), "name": name,
@@ -685,9 +697,23 @@ def cmd_conferences():
         elif isinstance(node, list):
             for v in node:
                 walk(v)
-    walk(get_json("%s/groups" % ESPN) or {})
+    walk(raw)
     if not out:
-        print("  no conference list came back — nothing written")
+        def shape(n, depth=0):
+            if depth > 4:
+                return
+            if isinstance(n, dict):
+                print("  %s{%s}" % ("  " * depth, ", ".join("%s=%s" % (k, repr(v)[:40]) for k, v in n.items()
+                                                       if not isinstance(v, (dict, list)))[:300]))
+                for k, v in n.items():
+                    if isinstance(v, (dict, list)):
+                        print("  %s%s:" % ("  " * depth, k))
+                        shape(v, depth + 1)
+            elif isinstance(n, list) and n:
+                print("  %s[%d items]" % ("  " * depth, len(n)))
+                shape(n[0], depth + 1)
+        print("  no conference list came back — nothing written. What ESPN sent:")
+        shape(raw)
         return
     with tempfile.TemporaryDirectory() as tmp:
         r2_put_rows(s3, bucket, "%s/conferences.parquet" % PREFIX, list(out.values()),
