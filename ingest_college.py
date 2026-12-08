@@ -668,58 +668,65 @@ def cmd_export(seasons, recent=False, merge=None):
             s3.upload_file(out, bucket, "%s/teams.parquet" % PREFIX)
 
 
+SHORT = {"Atlantic Coast Conference": "ACC", "Southeastern Conference": "SEC", "Big Ten Conference": "Big Ten",
+         "Big 12 Conference": "Big 12", "Big East Conference": "Big East", "Atlantic 10 Conference": "A-10",
+         "West Coast Conference": "WCC", "Mountain West Conference": "Mountain West",
+         "American Athletic Conference": "American", "Missouri Valley Conference": "MVC",
+         "Mid-American Conference": "MAC", "Southwestern Athletic Conference": "SWAC",
+         "Mid-Eastern Athletic Conference": "MEAC", "Coastal Athletic Association": "CAA",
+         "Colonial Athletic Association": "CAA", "Conference USA": "C-USA", "Western Athletic Conference": "WAC",
+         "Northeast Conference": "NEC", "Ohio Valley Conference": "OVC", "Metro Atlantic Athletic Conference": "MAAC",
+         "ASUN Conference": "ASUN", "Atlantic Sun Conference": "ASUN", "Pac-12 Conference": "Pac-12",
+         "Big West Conference": "Big West", "Big Sky Conference": "Big Sky", "Big South Conference": "Big South",
+         "Horizon League": "Horizon", "Ivy League": "Ivy", "Patriot League": "Patriot", "Southern Conference": "SoCon",
+         "Southland Conference": "Southland", "Summit League": "Summit", "Sun Belt Conference": "Sun Belt",
+         "America East Conference": "America East"}
+
+
 def cmd_conferences():
-    """Every Division I conference's name, by the id ESPN puts on each team."""
+    """Every Division I conference's name, by the id its teams carry (conferences by membership)."""
     s3, bucket = s3c()
-    out = {}
-
-    def conf_id(node):
-        if "location" in node or not (node.get("teams") or node.get("children") or node.get("groups")):
-            return None                        # a team, or a leaf that holds nothing
-        if node.get("groupId"):
-            return node["groupId"]
-        uid = str(node.get("uid") or "")
-        if "g:" in uid:
-            return uid.split("g:")[-1].split("~")[0]
-        return node.get("id")
-
     raw = get_json("%s/groups" % ESPN) or {}
+    member = {}                                   # ESPN team id -> conference name
 
     def walk(node):
         if isinstance(node, dict):
-            gid = conf_id(node)
-            name = node.get("name")
-            if gid and name and str(gid) not in ("50", "51") and "Division" not in name:
-                out[str(gid)] = {"conference_id": str(gid), "name": name,
-                                 "short_name": node.get("shortName") or node.get("abbreviation") or name}
-            for v in node.values():
-                walk(v)
+            if isinstance(node.get("teams"), list) and node.get("name"):
+                for t in node["teams"]:
+                    if isinstance(t, dict) and t.get("id"):
+                        member[str(t["id"])] = node["name"]
+            for k, v in node.items():
+                if k != "teams":
+                    walk(v)
         elif isinstance(node, list):
             for v in node:
                 walk(v)
     walk(raw)
-    if not out:
-        def shape(n, depth=0):
-            if depth > 4:
-                return
-            if isinstance(n, dict):
-                print("  %s{%s}" % ("  " * depth, ", ".join("%s=%s" % (k, repr(v)[:40]) for k, v in n.items()
-                                                       if not isinstance(v, (dict, list)))[:300]))
-                for k, v in n.items():
-                    if isinstance(v, (dict, list)):
-                        print("  %s%s:" % ("  " * depth, k))
-                        shape(v, depth + 1)
-            elif isinstance(n, list) and n:
-                print("  %s[%d items]" % ("  " * depth, len(n)))
-                shape(n[0], depth + 1)
-        print("  no conference list came back — nothing written. What ESPN sent:")
-        shape(raw)
+    if not member:
+        print("  ESPN's conference list held no teams — nothing written")
         return
+    votes = {}
     with tempfile.TemporaryDirectory() as tmp:
-        r2_put_rows(s3, bucket, "%s/conferences.parquet" % PREFIX, list(out.values()),
+        for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="%s/seasons/" % PREFIX):
+            for o in page.get("Contents", []):
+                if not o["Key"].endswith("/teams.parquet"):
+                    continue
+                for t in r2_rows(s3, bucket, o["Key"], tmp):
+                    name = member.get(str(t.get("team_id")))
+                    if name and t.get("conference_id") not in (None, ""):
+                        v = votes.setdefault(str(t["conference_id"]), {})
+                        v[name] = v.get(name, 0) + 1
+        out = []
+        for cid, v in votes.items():
+            name = max(v, key=v.get)
+            out.append({"conference_id": cid, "name": name,
+                        "short_name": SHORT.get(name) or name.replace(" Conference", "").replace(" League", "")})
+        r2_put_rows(s3, bucket, "%s/conferences.parquet" % PREFIX, out,
                     [("conference_id", "VARCHAR"), ("name", "VARCHAR"), ("short_name", "VARCHAR")], tmp)
-    print("  %d conferences: %s" % (len(out), ", ".join("%s %s" % (k, v["short_name"])
-                                                          for k, v in sorted(out.items(), key=lambda x: int(x[0])))))
+    print("  %d teams in %d conferences on ESPN's list; %d conference ids named:"
+          % (len(member), len(set(member.values())), len(out)))
+    print("    " + ", ".join("%s %s" % (r["conference_id"], r["short_name"])
+                             for r in sorted(out, key=lambda r: int(r["conference_id"]) if r["conference_id"].isdigit() else 0)))
 
 
 # ---------------------------------------------------------------------------
