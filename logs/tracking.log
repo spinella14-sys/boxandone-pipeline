@@ -1,9 +1,3 @@
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 367, in one
-    s3.upload_file(path, bucket, "v2/games/%s/%s.parquet" % (ours, name))
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/inject.py", line 175, in upload_file
-    return transfer.upload_file(
   File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/transfer.py", line 452, in upload_file
     future.result()
   File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 111, in result
@@ -4994,6 +4988,12 @@ _duckdb.IOException: IO Error: Could not set lock on file "/Users/adamspinella/b
 ===== exit 0 =====
 
 ===== tracking 2026-12-09 10:07:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 367 games to fetch
+      fetched 8 games
+  2026-27: 367 games with tracking, 10304 player-games, 73785 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-09 11:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
   2026-27: 8 of 367 games to fetch
       fetched 8 games
   2026-27: 367 games with tracking, 10304 player-games, 73785 matchup pairs, 0 game pages written, 33 player-games without our id

@@ -240,13 +240,60 @@ def cmd_load(folder):
                   "" if n else " (matches once the college nightly reaches this season)"))
 
 
+def cmd_bio():
+    """Barttorvik's claims (birthday, height, school) into player_bio, source 'barttorvik'."""
+    import re
+    import duckdb
+    import nightly2 as N
+    s3, bucket = C.s3c()
+    keys = []
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="%s/torvik/" % C.PREFIX):
+        keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith(".parquet")]
+    latest, dobs = {}, {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for key in sorted(keys):                       # oldest first: the last season seen wins
+            for r in C.r2_rows(s3, bucket, key, tmp):
+                pid = r.get("player_id")
+                if not pid:
+                    continue
+                latest[pid] = r
+                d = str(r.get("dob") or "")[:10]
+                if re.match(r"^(19|20)\d\d-\d\d-\d\d$", d):
+                    dobs.setdefault(pid, set()).add(d)
+    rows = []
+    for pid, r in latest.items():
+        d = dobs.get(pid, set())
+        h = r.get("height_in")
+        rows.append((pid, d.pop() if len(d) == 1 else None,
+                     int(h) if h and 60 <= h <= 96 else None, r.get("team")))
+    con = duckdb.connect(N.DB_PATH)
+    try:
+        before = con.execute("SELECT COUNT(*) FROM player_bio WHERE source = 'barttorvik'").fetchone()[0]
+        con.executemany("""INSERT INTO player_bio (player_id, source, birthdate, height_in, college, fetched_at)
+                           VALUES (?, 'barttorvik', CAST(? AS DATE), ?, ?, current_timestamp)
+                           ON CONFLICT (player_id, source) DO UPDATE SET
+                               birthdate = excluded.birthdate, height_in = excluded.height_in,
+                               college = excluded.college, fetched_at = excluded.fetched_at""", rows)
+        con.commit()
+        n, nb = con.execute("SELECT COUNT(*), COUNT(birthdate) FROM player_bio WHERE source = 'barttorvik'").fetchone()
+        gap = con.execute("""SELECT COUNT(*) FROM players p JOIN player_bio b
+                               ON b.player_id = p.player_id AND b.source = 'barttorvik'
+                             WHERE p.birthdate IS NULL AND b.birthdate IS NOT NULL""").fetchone()[0]
+    finally:
+        con.close()
+    print("  player_bio (barttorvik): %d players (%d new), %d with a birthday — %d of them have none in the registry"
+          % (n, n - before, nb, gap))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "columns", "load"])
+    ap.add_argument("cmd", choices=["run", "columns", "load", "bio"])
     ap.add_argument("--dir", default="~/Downloads/torvik")
     ap.add_argument("--season")
     ap.add_argument("--seasons")
     a = ap.parse_args()
+    if a.cmd == "bio":
+        return cmd_bio()
     if a.cmd == "load":
         return cmd_load(a.dir)
     if a.cmd == "columns":

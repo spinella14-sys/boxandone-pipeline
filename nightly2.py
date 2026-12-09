@@ -791,6 +791,8 @@ def main():
             log("college step failed — the rest of the night carries on")
         if not run(log, ["ingest_torvik.py", "run"]):
             log("Barttorvik step failed — the rest of the night carries on")
+        if not run(log, ["ingest_torvik.py", "bio"]):
+            log("Barttorvik bio step failed — the rest of the night carries on")
         # G League rosters, standings, franchise history, logos
         if not run(log, ["ingest_gleague.py", "teams", "--season", season], timeout=1200):
             log("G League teams step failed — the rest of the night carries on")
