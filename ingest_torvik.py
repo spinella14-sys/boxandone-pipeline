@@ -177,15 +177,84 @@ def cmd_columns(season):
             print("    %2d  %s" % (i, v))
 
 
+def cmd_rematch():
+    """Past seasons held with under 80% matched: match again (cheap — no fetching)."""
+    s3, bucket = C.s3c()
+    keys = []
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="%s/torvik/" % C.PREFIX):
+        keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith(".parquet")]
+    cur = C.current_season()
+    with tempfile.TemporaryDirectory() as tmp:
+        for key in sorted(keys):
+            season = key.rsplit("/", 1)[-1][:-8]
+            if season == cur:
+                continue
+            rows = C.r2_rows(s3, bucket, key, tmp)
+            if not rows or sum(1 for r in rows if r.get("player_id")) >= 0.8 * len(rows):
+                continue
+            before = sum(1 for r in rows if r.get("player_id"))
+            n = match(rows, season, s3, bucket, tmp)
+            if n > before:
+                C.r2_put_rows(s3, bucket, key, rows, COLS, tmp)
+                print("  %s: %d matched to ours (was %d)" % (season, n, before))
+
+
+def cmd_load(folder):
+    """Season CSVs saved from a browser: the season is read from the rows, not the name."""
+    folder = os.path.expanduser(folder)
+    if not os.path.isdir(folder):
+        sys.exit("  no folder %s" % folder)
+    by_season = {}
+    for name in sorted(os.listdir(folder)):
+        path = os.path.join(folder, name)
+        if not os.path.isfile(path) or name.startswith("."):
+            continue
+        try:
+            text = open(path, encoding="utf-8", errors="replace").read()
+        except Exception as e:
+            print("  %s: unreadable (%s) — skipped" % (name, e))
+            continue
+        if "<html" in text[:500].lower():
+            print("  %s: a web page, not the CSV (the bot check?) — skipped" % name)
+            continue
+        raw = [r for r in csv.reader(io.StringIO(text)) if len(r) >= len(NAMED)]
+        years = {C.num(r[31]) for r in raw if C.num(r[31])}
+        if len(years) != 1:
+            print("  %s: not one Barttorvik season (%s) — skipped" % (name, sorted(years)[:4] or "no rows"))
+            continue
+        y = int(years.pop())
+        season = C.season_label(y - 1)
+        if season in by_season:
+            print("  %s: %s again — the later file wins" % (name, season))
+        by_season[season] = raw
+        print("  %s: %s, %d players" % (name, season, len(raw)))
+    if not by_season:
+        sys.exit("  nothing to load")
+    s3, bucket = C.s3c()
+    with tempfile.TemporaryDirectory() as tmp:
+        for season in sorted(by_season):
+            rows = to_rows(by_season[season], season)
+            n = match(rows, season, s3, bucket, tmp)
+            C.r2_put_rows(s3, bucket, "%s/torvik/%s.parquet" % (C.PREFIX, season), rows, COLS, tmp)
+            print("  %s: %d players stored, %d matched to ours%s" % (season, len(rows), n,
+                  "" if n else " (matches once the college nightly reaches this season)"))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "columns"])
+    ap.add_argument("cmd", choices=["run", "columns", "load"])
+    ap.add_argument("--dir", default="~/Downloads/torvik")
     ap.add_argument("--season")
     ap.add_argument("--seasons")
     a = ap.parse_args()
+    if a.cmd == "load":
+        return cmd_load(a.dir)
     if a.cmd == "columns":
         return cmd_columns(a.season or "2024-25")
-    cmd_run(C.seasons_from(a.seasons or a.season or C.current_season()))
+    if a.seasons or a.season:
+        return cmd_run(C.seasons_from(a.seasons or a.season))
+    cmd_run([C.current_season()])
+    cmd_rematch()
 
 
 if __name__ == "__main__":
