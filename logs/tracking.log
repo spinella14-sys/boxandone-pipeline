@@ -1,144 +1,3 @@
-      matchups 0012600009: Failed to perform, curl: (6) Could not resolve host: stats.n
-      fetched 10 games
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
-    conn = connection.create_connection(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 72, in create_connection
-    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-socket.gaierror: [Errno 8] nodename nor servname provided, or not known
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
-    urllib_response = conn.urlopen(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
-    retries = retries.increment(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
-    raise six.reraise(type(error), error, _stacktrace)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
-    raise value
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
-    httplib_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
-    self._validate_conn(conn)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
-    conn.connect()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
-    self.sock = conn = self._new_conn()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
-    raise NewConnectionError(
-urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x12b9f13d0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 465, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 453, in main
-    cmd_daily(a.minutes)
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 431, in cmd_daily
-    cmd_build([cur], only_games=after - before)
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 358, in cmd_build
-    s3.upload_file(path, bucket, "v2/tracking/%s/%s.parquet" % (season, name))
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/inject.py", line 175, in upload_file
-    return transfer.upload_file(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/transfer.py", line 452, in upload_file
-    future.result()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 111, in result
-    return self._coordinator.result()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 287, in result
-    raise self._exception
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 142, in __call__
-    return self._execute_main(kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 165, in _execute_main
-    return_value = self._main(**kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/upload.py", line 796, in _main
-    client.put_object(Bucket=bucket, Key=key, Body=body, **extra_args)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
-    return self._make_api_call(operation_name, kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
-    http, parsed_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
-    return self._endpoint.make_request(operation_model, request_dict)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
-    return self._send_request(request_dict, operation_model)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
-    raise exception
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
-    http_response = self._send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
-    return self.http_session.send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
-    raise EndpointConnectionError(endpoint_url=request.url, error=e)
-botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/tracking/2026-27/players_game.parquet"
-===== exit 1 =====
-
-===== tracking 2026-10-30 13:21:23 EDT (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 10 of 96 games to fetch
-      fetched 10 games
-  2026-27: 96 games with tracking, 3234 player-games, 19877 matchup pairs, 3 game pages written, 6 player-games without our id
-  2021-22: 239 of 1323 games to fetch
-      fetched 17 games
-  time's up — the next run carries on from here
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 468, in _make_request
-    six.raise_from(e, None)
-  File "<string>", line 3, in raise_from
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 463, in _make_request
-    httplib_response = conn.getresponse()
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1349, in getresponse
-    response.begin()
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 316, in begin
-    version, status, reason = self._read_status()
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 277, in _read_status
-    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 704, in readinto
-    return self._sock.recv_into(b)
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1241, in recv_into
-    return self.read(nbytes, buffer)
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1099, in read
-    return self._sslobj.read(len, buffer)
-socket.timeout: The read operation timed out
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
-    urllib_response = conn.urlopen(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
-    retries = retries.increment(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
-    raise six.reraise(type(error), error, _stacktrace)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
-    raise value
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
-    httplib_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 470, in _make_request
-    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 358, in _raise_timeout
-    raise ReadTimeoutError(
-urllib3.exceptions.ReadTimeoutError: AWSHTTPSConnectionPool(host='de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com', port=443): Read timed out. (read timeout=300)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 465, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 453, in main
-    cmd_daily(a.minutes)
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 437, in cmd_daily
-    cmd_build(touched)
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 370, in cmd_build
-    list(ex.map(one, per_game))
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
-    yield fs.pop().result()
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
     return self.__get_result()
   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
@@ -4997,4 +4856,145 @@ boto3.exceptions.S3UploadFailedError: Failed to upload /Users/adamspinella/boxan
   2026-27: 8 of 361 games to fetch
       fetched 8 games
   2026-27: 361 games with tracking, 10150 player-games, 72489 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-08 00:10:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 361 games to fetch
+      track 0012600029: Failed to perform, curl: (28) Connection timed out after 948
+      fetched 8 games
+  2026-27: 361 games with tracking, 10150 player-games, 72489 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-08 08:07:06 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-08 09:08:07 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-08 10:21:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-08 11:22:36 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 12 of 365 games to fetch
+      matchups 0012600029: Failed to perform, curl: (28) Operation timed out after 4000
+      track 0012600067: Failed to perform, curl: (28) Operation timed out after 5179
+      defense 0012600066: Failed to perform, curl: (28) Connection timed out after 993
+      fetched 12 games
+Traceback (most recent call last):
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 72, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
+    urllib_response = conn.urlopen(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
+    retries = retries.increment(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
+    raise six.reraise(type(error), error, _stacktrace)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
+    raise value
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
+    httplib_response = self._make_request(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
+    self._validate_conn(conn)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
+    conn.connect()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
+    self.sock = conn = self._new_conn()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x1336177c0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 465, in <module>
+    main()
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 453, in main
+    cmd_daily(a.minutes)
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 431, in cmd_daily
+    cmd_build([cur], only_games=after - before)
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 358, in cmd_build
+    s3.upload_file(path, bucket, "v2/tracking/%s/%s.parquet" % (season, name))
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/inject.py", line 175, in upload_file
+    return transfer.upload_file(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/transfer.py", line 452, in upload_file
+    future.result()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 111, in result
+    return self._coordinator.result()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 287, in result
+    raise self._exception
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 142, in __call__
+    return self._execute_main(kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 165, in _execute_main
+    return_value = self._main(**kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/upload.py", line 796, in _main
+    client.put_object(Bucket=bucket, Key=key, Body=body, **extra_args)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
+    http, parsed_response = self._make_request(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
+    raise exception
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
+    http_response = self._send(request)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
+    return self.http_session.send(request)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/tracking/2026-27/matchups_game.parquet"
+===== exit 1 =====
+
+===== tracking 2026-12-08 18:10:59 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 365 games to fetch
+      matchups 0012600029: Failed to perform, curl: (28) Connection timed out after 963
+      track 0012600027: Failed to perform, curl: (28) Operation timed out after 4948
+      defense 0012600026: Failed to perform, curl: (28) Operation timed out after 4052
+      track 0012600067: Failed to perform, curl: (28) Operation timed out after 8897
+      matchups 0012600009: Failed to perform, curl: (28) Operation timed out after 7418
+      fetched 9 games
+  2026-27: 365 games with tracking, 10254 player-games, 73402 matchup pairs, 1 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-09 07:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+Traceback (most recent call last):
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 465, in <module>
+    main()
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 453, in main
+    cmd_daily(a.minutes)
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 428, in cmd_daily
+    before = {g[0] for g in season_games(cur) if os.path.exists(raw_path("track", g[0]))}
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 177, in season_games
+    con.execute("ATTACH '%s' AS hot (READ_ONLY)" % DB_PATH)
+_duckdb.IOException: IO Error: Could not set lock on file "/Users/adamspinella/boxandone/data/boxandone.duckdb": Conflicting lock is held in /Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python (PID 14708) by user adamspinella. See also https://duckdb.org/docs/stable/connect/concurrency
+===== exit 1 =====
+
+===== tracking 2026-12-09 08:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 10 of 367 games to fetch
+      fetched 10 games
+  2026-27: 367 games with tracking, 10304 player-games, 73785 matchup pairs, 2 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-09 09:08:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 367 games to fetch
+      fetched 8 games
+  2026-27: 367 games with tracking, 10304 player-games, 73785 matchup pairs, 0 game pages written, 33 player-games without our id
 ===== exit 0 =====

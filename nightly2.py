@@ -785,6 +785,12 @@ def main():
         log("G League")
         ok &= run(log, ["ingest_gleague.py", "players", "--current"])
         ok &= run(log, ["ingest_gleague.py", "run", "--season", season], timeout=1200)
+        # men's Division I college basketball, from ESPN
+        log("college")
+        if not run(log, ["ingest_college.py", "nightly"], timeout=2400):
+            log("college step failed — the rest of the night carries on")
+        if not run(log, ["ingest_torvik.py", "run"]):
+            log("Barttorvik step failed — the rest of the night carries on")
         # G League rosters, standings, franchise history, logos
         if not run(log, ["ingest_gleague.py", "teams", "--season", season], timeout=1200):
             log("G League teams step failed — the rest of the night carries on")
