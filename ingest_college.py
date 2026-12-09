@@ -505,28 +505,40 @@ def cmd_resolve(seasons):
             has_espn = set(espn.values())
             staged = {sid for (sid,) in con.execute(
                 "SELECT source_id FROM staging_players WHERE source = 'espn'").fetchall()}
+            pending = {sid for (sid,) in con.execute(
+                "SELECT source_id FROM staging_players WHERE source = 'espn' AND match_status = 'pending'").fetchall()}
             by_name = {}
             for pid, nm in con.execute("SELECT player_id, name_normalized FROM players").fetchall():
                 by_name.setdefault(norm(nm), set()).add(pid)
             for pid, nm in con.execute("SELECT player_id, alias_normalized FROM player_aliases").fetchall():
                 by_name.setdefault(norm(nm), set()).add(pid)
-            create, link, stage = [], [], []
+            create, link, stage, unstage = [], [], [], []
             for eid, a in ath.items():
-                if eid in espn or eid in staged:
+                if eid in espn or (eid in staged and eid not in pending):
                     continue
+                waiting = eid in pending          # in the Review tool: link if his school now settles it
                 cands = [p for p in by_name.get(norm(a["name"]), ()) if p not in has_espn]
                 if not cands:
-                    create.append(a)
+                    if not waiting:
+                        create.append(a)
                     continue
-                school = [p for p in cands if school_match((reg.get(p) or {}).get("school"), a["team"])]
+                school = [p for p in cands
+                          if school_match((reg.get(p) or {}).get("college") or (reg.get(p) or {}).get("school"), a["team"])]
                 if len(school) == 1:
                     link.append((a, school[0]))
-                else:
+                    if waiting:
+                        unstage.append(eid)
+                elif not waiting:
                     stage.append((a, (school or cands)[0]))
             for a, pid in link:
                 con.execute("INSERT INTO player_identifiers (player_id, source, source_id) VALUES (?, 'espn', ?) "
                             "ON CONFLICT DO NOTHING", [pid, a["espn_id"]])
                 has_espn.add(pid)
+            for eid in unstage:
+                con.execute("DELETE FROM staging_players WHERE source = 'espn' AND source_id = ? "
+                            "AND match_status = 'pending'", [eid])
+            if unstage:
+                print("  %d players waiting in the Review tool linked by school and taken out of it" % len(unstage))
             for a, pid in zip(create, R.next_ids(con, len(create)) if create else []):
                 n = norm(a["name"])
                 con.execute("""INSERT INTO players (player_id, full_name, display_name, name_normalized,
@@ -822,10 +834,20 @@ def main():
             done = set()
         # three a night, oldest first, so no night runs long
         new = sorted(held - done - {cur})[:3]
-        if new:
-            print("  first time for %s (%d more to come)" % (", ".join(new), len(held - done - {cur}) - len(new)))
-            cmd_resolve(new)
-            cmd_export(new, merge=True)
+        # once: seasons resolved before schools were read correctly are checked again
+        recheck = []
+        try:
+            s3.head_object(Bucket=bucket, Key="%s/recheck_school.done" % PREFIX)
+        except Exception:
+            recheck = sorted(done - {cur} - set(new))
+        if new or recheck:
+            if new:
+                print("  first time for %s (%d more to come)" % (", ".join(new), len(held - done - {cur}) - len(new)))
+            if recheck:
+                print("  checking %s again, now with schools" % ", ".join(recheck))
+            cmd_resolve(sorted(set(new) | set(recheck)))
+            cmd_export(sorted(set(new) | set(recheck)), merge=True)
+        s3.put_object(Bucket=bucket, Key="%s/recheck_school.done" % PREFIX, Body=b"1")
         cmd_resolve([cur])
         cmd_export([cur], recent=cur in done, merge=True)
         s3.put_object(Bucket=bucket, Key="%s/resolved.json" % PREFIX,

@@ -48,7 +48,15 @@ NAMED = [("name", "VARCHAR"), ("team", "VARCHAR"), ("conf", "VARCHAR"), ("gp", "
          ("fg2_pct", "DOUBLE"), ("fg3m", "INTEGER"), ("fg3a", "INTEGER"), ("fg3_pct", "DOUBLE"),
          ("blk_pct", "DOUBLE"), ("stl_pct", "DOUBLE"), ("ftr", "DOUBLE"), ("class", "VARCHAR"),
          ("height", "VARCHAR"), ("jersey", "VARCHAR"), ("porpag", "DOUBLE"), ("adj_oe", "DOUBLE"),
-         ("pfr", "DOUBLE"), ("year", "INTEGER"), ("torvik_id", "VARCHAR"), ("hometown", "VARCHAR")]
+         ("pfr", "DOUBLE"), ("year", "INTEGER"), ("torvik_id", "VARCHAR"), ("hometown", "VARCHAR"),
+         ("rec_rank", "DOUBLE"), ("ast_tov", "DOUBLE"), ("rim_m", "INTEGER"), ("rim_a", "INTEGER"),
+         ("mid_m", "INTEGER"), ("mid_a", "INTEGER"), ("rim_pct", "DOUBLE"), ("mid_pct", "DOUBLE"),
+         ("dunk_m", "INTEGER"), ("dunk_a", "INTEGER"), ("dunk_pct", "DOUBLE"), ("pick", "INTEGER"),
+         ("drtg", "DOUBLE"), ("adj_drtg", "DOUBLE"), ("dporpag", "DOUBLE"), ("stops", "DOUBLE"),
+         ("bpm", "DOUBLE"), ("obpm", "DOUBLE"), ("dbpm", "DOUBLE"), ("gbpm", "DOUBLE"), ("mpg", "DOUBLE"),
+         ("ogbpm", "DOUBLE"), ("dgbpm", "DOUBLE"), ("orb_pg", "DOUBLE"), ("drb_pg", "DOUBLE"),
+         ("trb_pg", "DOUBLE"), ("ast_pg", "DOUBLE"), ("stl_pg", "DOUBLE"), ("blk_pg", "DOUBLE"),
+         ("pts_pg", "DOUBLE"), ("role", "VARCHAR"), ("c65", "VARCHAR"), ("dob", "VARCHAR")]
 WIDTH = 90          # raw columns kept past the named ones, up to this many in all
 EXTRA = [("player_id", "VARCHAR"), ("espn_id", "VARCHAR"), ("matched", "VARCHAR"), ("season", "VARCHAR"),
          ("height_in", "INTEGER")]
