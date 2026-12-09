@@ -789,6 +789,8 @@ def main():
         log("college")
         if not run(log, ["ingest_college.py", "nightly"], timeout=2400):
             log("college step failed — the rest of the night carries on")
+        if not run(log, ["compute_college_pbp.py", "build"], timeout=1200):
+            log("college play-by-play step failed — the rest of the night carries on")
         if not run(log, ["ingest_torvik.py", "run"]):
             log("Barttorvik step failed — the rest of the night carries on")
         if not run(log, ["ingest_torvik.py", "bio"]):
