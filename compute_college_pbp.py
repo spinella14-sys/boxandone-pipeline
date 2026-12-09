@@ -197,14 +197,22 @@ def cmd_build(seasons):
                 continue
             profile(con, season)
             out = os.path.join(tmp, "pbp_player.parquet")
-            # generic share: turnovers whose description names no kind
-            generic = con.execute("SELECT AVG(CASE WHEN NOT (stolen OR pass OR lost OR ofoul OR viol) "
-                                  "THEN 1.0 ELSE 0 END) FROM tov").fetchone()[0] or 0
+            # turnover kinds by era: only what this season's feed records
+            stolen, passes = con.execute("SELECT AVG(stolen::INT), AVG(pass::INT) FROM tov").fetchone()
+            stolen, passes = stolen or 0, passes or 0
             sel = PLAYER
-            if generic > 0.5:
-                sel = "SELECT * REPLACE (%s) FROM (%s)" % (", ".join(
-                    "NULL::BIGINT AS %s" % k for k in ("to_live", "to_oob", "to_ofoul", "to_viol", "to_other", "to_pass")), PLAYER)
-                print("      %.0f%% of turnovers name no kind — kinds left empty this season" % (100 * generic))
+            if passes < 0.05:
+                drop = ["to_oob", "to_ofoul", "to_viol", "to_pass"]
+                keep = ""
+                if stolen >= 0.4:
+                    # live, and everything else as other
+                    keep = ", to_other + COALESCE(to_oob, 0) + COALESCE(to_ofoul, 0) + COALESCE(to_viol, 0) AS to_other"
+                    print("      kinds not named: live (stolen) and other only")
+                else:
+                    drop += ["to_live", "to_other"]
+                    print("      kinds not named and steals too sparse (%.0f%%) — kinds left empty" % (100 * stolen))
+                sel = "SELECT * REPLACE (%s%s) FROM (%s)" % (
+                    ", ".join("NULL::BIGINT AS %s" % k for k in drop), keep, PLAYER)
             con.execute("COPY (%s) TO '%s' (FORMAT PARQUET)" % (sel, out), [season])
             n = con.execute("SELECT COUNT(*) FROM read_parquet(?)", [out]).fetchone()[0]
             s3.upload_file(out, bucket, "%s/seasons/%s/pbp_player.parquet" % (C.PREFIX, season))
