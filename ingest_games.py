@@ -426,6 +426,7 @@ def phase_fetch(limit=None):
                     if not nba_ids.get(slug):
                         why += ", not on NBA's schedule"
                     pending_err.append((game_id, why))
+                    _FAILED_IDS.append(game_id)
                     fail += 1
                     if fail <= 5:
                         print(f"    {slug}: {why}")
@@ -449,12 +450,27 @@ def phase_fetch(limit=None):
           + (f" ({from_cdn} from NBA's box score — Basketball Reference would not serve them)"
              if from_cdn else ""))
     if rows and done == 0 and fail == len(rows):
-        print("  every pending game failed to download — the run is marked failed")
-        sys.exit(2)
+        from datetime import datetime as _dt, timedelta as _td
+
+        def _overdue(gid):
+            try:
+                return _dt.strptime(str(gid)[:8], "%Y%m%d") < _dt.utcnow() - _td(hours=36)
+            except ValueError:
+                return True
+        late = [g for g in _FAILED_IDS if _overdue(g)]
+        if late:
+            print("  every pending game failed to download, %d of them over a day and a half old "
+                  "— the run is marked failed" % len(late))
+            sys.exit(2)
+        print("  every pending game failed, but all are from the last day and a half — box scores "
+              "not posted yet; the next run tries again")
 
 # ---------------------------------------------------------------------------
 # PHASE 3 — parse
 # ---------------------------------------------------------------------------
+
+_FAILED_IDS = []      # games this run couldn't fetch (patch_games_notposted.py)
+
 
 def mp_to_seconds(txt):
     if not txt:
