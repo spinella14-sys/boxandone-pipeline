@@ -54,6 +54,33 @@ LAPTOP_STALE_MIN = 30   # laptop jobs run minutes; longer means a closed lid
 
 # ---------------------------------------------------------------------------
 
+
+# ---- the college block runs once per six hours (patch_nightly_college_once.py)
+_COLLEGE_MARK = "v2/college/last_nightly.txt"
+
+
+def _college_due(log):
+    import time as _t
+    try:
+        env = load_env()
+        last = float(s3c(env).get_object(Bucket=env["R2_BUCKET_NAME"], Key=_COLLEGE_MARK)["Body"].read().decode())
+    except Exception:
+        return True
+    hours = (_t.time() - last) / 3600
+    if hours < 6:
+        log("college: done %.1f hours ago — skipped this run" % hours)
+        return False
+    return True
+
+
+def _college_done():
+    import time as _t
+    try:
+        env = load_env()
+        s3c(env).put_object(Bucket=env["R2_BUCKET_NAME"], Key=_COLLEGE_MARK, Body=str(_t.time()).encode())
+    except Exception:
+        pass
+
 def load_env():
     env = {}
     if os.path.exists(ENV_PATH):
@@ -785,16 +812,24 @@ def main():
         log("G League")
         ok &= run(log, ["ingest_gleague.py", "players", "--current"])
         ok &= run(log, ["ingest_gleague.py", "run", "--season", season], timeout=1200)
-        # men's Division I college basketball, from ESPN
-        log("college")
-        if not run(log, ["ingest_college.py", "nightly"], timeout=2400):
-            log("college step failed — the rest of the night carries on")
-        if not run(log, ["compute_college_pbp.py", "build"], timeout=1200):
-            log("college play-by-play step failed — the rest of the night carries on")
-        if not run(log, ["ingest_torvik.py", "run"]):
-            log("Barttorvik step failed — the rest of the night carries on")
-        if not run(log, ["ingest_torvik.py", "bio"]):
-            log("Barttorvik bio step failed — the rest of the night carries on")
+        if _college_due(log):
+            college_ok = True
+            # men's Division I college basketball, from ESPN
+            log("college")
+            if not run(log, ["ingest_college.py", "nightly"], timeout=2400):
+                log("college step failed — the rest of the night carries on")
+                college_ok = False
+            if not run(log, ["compute_college_pbp.py", "build"], timeout=1200):
+                log("college play-by-play step failed — the rest of the night carries on")
+                college_ok = False
+            if not run(log, ["ingest_torvik.py", "run"]):
+                log("Barttorvik step failed — the rest of the night carries on")
+                college_ok = False
+            if not run(log, ["ingest_torvik.py", "bio"]):
+                log("Barttorvik bio step failed — the rest of the night carries on")
+                college_ok = False
+            if college_ok:
+                _college_done()
         # G League rosters, standings, franchise history, logos
         if not run(log, ["ingest_gleague.py", "teams", "--season", season], timeout=1200):
             log("G League teams step failed — the rest of the night carries on")
