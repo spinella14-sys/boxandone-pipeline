@@ -426,7 +426,7 @@ def phase_fetch(limit=None):
                     if not nba_ids.get(slug):
                         why += ", not on NBA's schedule"
                     pending_err.append((game_id, why))
-                    _FAILED_IDS.append(game_id)
+                    _FAILED_IDS.append(slug)
                     fail += 1
                     if fail <= 5:
                         print(f"    {slug}: {why}")
