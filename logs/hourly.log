@@ -5009,3 +5009,33 @@ before 6am — waiting for the morning
  233.2s       were signed and waived without ever playing a game.
  234.1s  stats.nba.com reachable
  234.1s  $ ingest_rosters.py build --season 2026-27
+ 278.1s     fetching 30 rosters…
+ 278.1s       526 players on rosters
+ 278.1s       created  0 new players
+ 278.1s       linked   0 to existing registry entries
+ 278.1s       staged   0 for review
+ 278.1s       roster   526 rows for 2026-12-17
+ 278.3s  $ sync_players_supabase.py
+ 291.6s     registry 39709   supabase 39709   missing 0
+ 291.6s  $ positions_supabase.py pull
+ 295.6s     634 admin positions pulled from Supabase
+ 295.6s  $ ingest_gleague.py run --season 2026-27 --only-new
+ 307.8s     2026-27 schedule: 776 games, 217 final — regular 558, showcase 1, tipoff 217
+ 307.8s       2026-27: nothing to fetch
+ 307.8s       2026-27: nothing to parse
+ 307.8s       2026-27: 0 new G League games
+ 307.8s  $ ingest_twoway.py run --season 2026-27
+ 358.1s     transactions: 1454 on the page (7 new) — rights_trade 226, returned 209, gl_waive 179, assign 163, recall 148, allocate 102, twoway_sign 96, pool_claim 84, draft 73, tryout 70, twoway_end 39, gl_trade 19, gl_terminate 16, call_up 14, deactivate 6, return_from_callup 5, gl_claim 4, deallocate 1; 1302 of 1463 this season matched to a player
+ 358.1s       player movement: 10172 rows (0 new) back to 2015-07-01; 9601 matched to a player by NBA id
+ 358.1s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+ 358.1s       active lists: 0 new games read (395 this season)
+ 358.1s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 77 days
+ 358.1s  $ ingest_injuries.py daily
+ 389.6s     2026-12-16: 1 reports read, 13/13 games, 137 rows, latest 12/16/26 11:45 PM
+ 389.6s       2026-12-17: no games
+ 389.6s       loaded 1 days, 137 rows (137 now held for them); 0 players' histories changed
+ 389.6s       1 names not matched to a player (most listed first):
+ 389.6s         Udeh Jr., Ernest             CLE  1
+ 389.6s       v2/injuries/2026-27.parquet: 3821 rows
+ 389.6s  daily stats refresh: tracking and play types
+ 389.6s  $ ingest_tracking.py build --season 2026-27
