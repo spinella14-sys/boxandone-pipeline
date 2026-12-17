@@ -1,140 +1,3 @@
-      defense 0041800402: Failed to perform, curl: (6) Could not resolve host: stats.n
-      defense 0041800402: Failed to perform, curl: (6) Could not resolve host: stats.n
-      fetched 5 games
-  time's up — the next run carries on from here
-  2019-20: 1143 games with tracking, 28707 player-games, 213125 matchup pairs, 1143 game pages written, 2 player-games without our id
-  2018-19: 5 games with tracking, 130 player-games, 836 matchup pairs, 5 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-05 20:15:17 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 146 games to fetch
-      defense 0012600029: Failed to perform, curl: (28) Operation timed out after 1012
-      defense 0012600026: Failed to perform, curl: (28) Connection timed out after 948
-      matchups 0012600067: Failed to perform, curl: (28) Connection timed out after 105
-      fetched 7 games
-  2026-27: 146 games with tracking, 4571 player-games, 30083 matchup pairs, 0 game pages written, 12 player-games without our id
-  2018-19: 1308 of 1312 games to fetch
-      50/1308
-      hustle 0041800132: Failed to perform, curl: (28) Connection timed out after 956
-      fetched 64 games
-  time's up — the next run carries on from here
-  2018-19: 68 games with tracking, 1759 player-games, 11873 matchup pairs, 68 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-06 11:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 9 of 148 games to fetch
-      matchups 0022600187: HTTP 500
-      fetched 9 games
-  2026-27: 148 games with tracking, 4624 player-games, 30490 matchup pairs, 2 game pages written, 12 player-games without our id
-  2018-19: 1244 of 1312 games to fetch
-      track 0021801200: Failed to perform, curl: (6) Could not resolve host: stats.n
-      hustle 0021801196: Failed to perform, curl: (28) Operation timed out after 2559
-      fetched 41 games
-  time's up — the next run carries on from here
-  2018-19: 109 games with tracking, 2791 player-games, 19676 matchup pairs, 109 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-06 13:19:31 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 14:09:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 15:13:13 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 16:14:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 17:14:07 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 18:16:10 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 19:14:56 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 20:15:39 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 21:16:56 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 22:18:42 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-06 23:07:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 148 games to fetch
-      fetched 7 games
-  2026-27: 148 games with tracking, 4624 player-games, 30490 matchup pairs, 0 game pages written, 12 player-games without our id
-  2018-19: 1203 of 1312 games to fetch
-      50/1203
-      fetched 82 games
-  time's up — the next run carries on from here
-  2018-19: 191 games with tracking, 4857 player-games, 35413 matchup pairs, 191 game pages written, 2 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-07 00:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 148 games to fetch
-      fetched 7 games
-  2026-27: 148 games with tracking, 4624 player-games, 30490 matchup pairs, 0 game pages written, 12 player-games without our id
-  2018-19: 1121 of 1312 games to fetch
-      50/1121
-      fetched 82 games
-  time's up — the next run carries on from here
-  2018-19: 273 games with tracking, 6914 player-games, 50825 matchup pairs, 273 game pages written, 2 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-07 01:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 148 games to fetch
-      fetched 7 games
-  2026-27: 148 games with tracking, 4624 player-games, 30490 matchup pairs, 0 game pages written, 12 player-games without our id
-  2018-19: 1039 of 1312 games to fetch
-      50/1039
-      fetched 83 games
-  time's up — the next run carries on from here
-  2018-19: 356 games with tracking, 8985 player-games, 66560 matchup pairs, 356 game pages written, 2 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-07 02:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 7 of 148 games to fetch
-      fetched 7 games
-  2026-27: 148 games with tracking, 4624 player-games, 30490 matchup pairs, 0 game pages written, 12 player-games without our id
-  2018-19: 956 of 1312 games to fetch
-      track 0021800953: HTTP 500
-      hustle 0021800953: HTTP 500
-      defense 0021800953: HTTP 500
-      track 0021800955: HTTP 500
-      hustle 0021800955: HTTP 500
-      defense 0021800955: HTTP 500
-      matchups 0021800955: HTTP 500
-      track 0021800954: HTTP 500
-      hustle 0021800954: HTTP 500
-      matchups 0021800954: HTTP 500
-      track 0021800958: HTTP 500
-      hustle 0021800958: HTTP 500
-      defense 0021800958: HTTP 500
-      matchups 0021800958: HTTP 500
-      track 0021800952: HTTP 500
-      hustle 0021800952: HTTP 500
-      defense 0021800952: HTTP 500
-      matchups 0021800952: HTTP 500
-      track 0021800946: HTTP 500
-      hustle 0021800946: HTTP 500
-      defense 0021800946: HTTP 500
-      matchups 0021800946: HTTP 500
-      hustle 0021800945: HTTP 500
       defense 0021800945: HTTP 500
       track 0021800951: HTTP 500
       hustle 0021800951: HTTP 500
@@ -4997,4 +4860,141 @@ boto3.exceptions.S3UploadFailedError: Failed to upload /Users/adamspinella/boxan
   2026-27: 20 of 406 games to fetch
       fetched 20 games
   2026-27: 406 games with tracking, 11308 player-games, 81391 matchup pairs, 10 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 08:08:14 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 11 of 406 games to fetch
+      matchups 0022600366: Failed to perform, curl: (28) Connection timed out after 617
+      matchups 0022600366: Failed to perform, curl: (6) Could not resolve host: stats.n
+      matchups 0022600366: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0022600360: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0022600360: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0022600360: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600363: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600363: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600363: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      matchups 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      matchups 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      matchups 0022600189: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0012600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0012600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0012600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0012600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0012600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      fetched 11 games
+  2026-27: 406 games with tracking, 11313 player-games, 81391 matchup pairs, 1 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 10:08:33 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-16 11:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 11 of 406 games to fetch
+      fetched 11 games
+  2026-27: 406 games with tracking, 11313 player-games, 81584 matchup pairs, 1 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 12:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 406 games to fetch
+      fetched 8 games
+  2026-27: 406 games with tracking, 11313 player-games, 81584 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 13:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 406 games to fetch
+      fetched 8 games
+  2026-27: 406 games with tracking, 11313 player-games, 81584 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 14:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 406 games to fetch
+      track 0012600009: Failed to perform, curl: (28) Connection timed out after 103
+      track 0012600009: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0012600009: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0012600009: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0012600009: Failed to perform, curl: (6) Could not resolve host: stats.n
+      defense 0012600009: Failed to perform, curl: (6) Could not resolve host: stats.n
+      fetched 8 games
+  2026-27: 406 games with tracking, 11313 player-games, 81584 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 16:07:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 407 games to fetch
+      fetched 9 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 1 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 17:07:05 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 407 games to fetch
+      fetched 8 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 18:21:13 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 407 games to fetch
+      fetched 8 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 19:16:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-16 20:20:33 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-16 21:07:02 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 407 games to fetch
+      fetched 8 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-16 22:14:29 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-16 23:07:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 407 games to fetch
+      fetched 8 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-17 00:07:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 407 games to fetch
+      fetched 8 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-17 01:07:03 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 407 games to fetch
+      fetched 8 games
+  2026-27: 407 games with tracking, 11339 player-games, 81781 matchup pairs, 0 game pages written, 33 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-17 02:10:24 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-17 03:23:22 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-17 04:17:05 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-17 05:07:59 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-17 06:14:10 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
 ===== exit 0 =====

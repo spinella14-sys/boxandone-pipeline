@@ -240,7 +240,7 @@ def cmd_load(folder):
                   "" if n else " (matches once the college nightly reaches this season)"))
 
 
-def cmd_bio():
+def cmd_bio(every=False):
     """Barttorvik's claims (birthday, height, school) into player_bio, source 'barttorvik'."""
     import re
     import duckdb
@@ -249,6 +249,8 @@ def cmd_bio():
     keys = []
     for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="%s/torvik/" % C.PREFIX):
         keys += [o["Key"] for o in page.get("Contents", []) if o["Key"].endswith(".parquet")]
+    if not every:
+        keys = [k for k in keys if k.endswith("/%s.parquet" % C.current_season())]
     latest, dobs = {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         for key in sorted(keys):                       # oldest first: the last season seen wins
@@ -289,11 +291,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["run", "columns", "load", "bio"])
     ap.add_argument("--dir", default="~/Downloads/torvik")
+    ap.add_argument("--all", action="store_true", help="bio: every season, not just this one")
     ap.add_argument("--season")
     ap.add_argument("--seasons")
     a = ap.parse_args()
     if a.cmd == "bio":
-        return cmd_bio()
+        return cmd_bio(a.all)
     if a.cmd == "load":
         return cmd_load(a.dir)
     if a.cmd == "columns":
