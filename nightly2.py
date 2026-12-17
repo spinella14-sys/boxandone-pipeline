@@ -833,6 +833,9 @@ def main():
             # men's Division I college basketball, from ESPN
             log("college")
             if not run(log, ["ingest_college.py", "nightly"], timeout=2400):
+                # team pages, scoreboard and box scores: this season's Division I teams
+                if not run(log, ["export_college_teams.py", "nightly"], timeout=900):
+                    log("college team export failed — the rest of the night carries on")
                 log("college step failed — the rest of the night carries on")
                 college_ok = False
             if not run(log, ["compute_college_pbp.py", "build"], timeout=1200):

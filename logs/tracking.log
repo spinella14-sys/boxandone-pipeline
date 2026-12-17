@@ -1,9 +1,3 @@
-      defense 0021800945: HTTP 500
-      track 0021800951: HTTP 500
-      hustle 0021800951: HTTP 500
-      track 0021800947: HTTP 500
-      hustle 0021800947: HTTP 500
-      track 0021800950: HTTP 500
       hustle 0021800950: HTTP 500
       matchups 0021800950: HTTP 500
       track 0021800948: HTTP 500
@@ -4997,4 +4991,10 @@ boto3.exceptions.S3UploadFailedError: Failed to upload /Users/adamspinella/boxan
 
 ===== tracking 2026-12-17 06:14:10 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
   stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-17 07:07:05 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 22 of 421 games to fetch
+      fetched 22 games
+  2026-27: 421 games with tracking, 11650 player-games, 81946 matchup pairs, 1 game pages written, 33 player-games without our id
 ===== exit 0 =====
