@@ -195,6 +195,9 @@ def main():
             log("daily stats refresh: tracking and play types")
             good = N.run(log, ["ingest_tracking.py", "build", "--season", season])
             good &= N.run(log, ["ingest_playtypes.py", "build", "--season", season])
+            # Barttorvik answers the Mac, not GitHub: this season's college stats, once a day
+            if not N.run(log, ["ingest_torvik.py", "run"], timeout=600):
+                log("Barttorvik refresh failed — the rest of the hour carries on")
             ok &= good
             stats_ran = True
             if good:

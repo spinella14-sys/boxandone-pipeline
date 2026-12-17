@@ -4998,3 +4998,14 @@ before 6am — waiting for the morning
 ===== hourly 2026-12-17 05:41:07 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
 before 6am — waiting for the morning
 ===== exit 0 =====
+
+===== hourly 2026-12-17 06:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.7s  pulling database (319 MB)
+ 216.8s  $ ingest_transactions.py build --season 2026-27 --force
+ 233.2s     2026-27     894 transactions    970 items
+ 233.2s       894 transactions, 970 items
+ 233.2s       321 player references not in the registry — mostly people who
+ 233.2s       were signed and waived without ever playing a game.
+ 234.1s  stats.nba.com reachable
+ 234.1s  $ ingest_rosters.py build --season 2026-27
