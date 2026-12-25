@@ -522,13 +522,11 @@ def cmd_resolve(seasons):
                     if not waiting:
                         create.append(a)
                     continue
-                school = [p for p in cands
-                          if school_match((reg.get(p) or {}).get("college") or (reg.get(p) or {}).get("school"), a["team"])]
-                if len(school) == 1:
-                    link.append((a, school[0]))
-                    if waiting:
-                        unstage.append(eid)
-                elif not waiting:
+                # STRICT: a shared name is never linked here; college_match_apply.py
+                # decides on evidence (birthdate, era, school, height), not on a name
+                if not waiting:
+                    school = [p for p in cands
+                              if school_match((reg.get(p) or {}).get("college") or (reg.get(p) or {}).get("school"), a["team"])]
                     stage.append((a, (school or cands)[0]))
             for a, pid in link:
                 con.execute("INSERT INTO player_identifiers (player_id, source, source_id) VALUES (?, 'espn', ?) "

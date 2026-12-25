@@ -1,1382 +1,3 @@
-4592.1s       were signed and waived without ever playing a game.
-4592.6s  stats.nba.com reachable
-4592.6s  $ ingest_rosters.py build --season 2026-27
-4641.9s     fetching 30 rosters…
-4641.9s       525 players on rosters
-4641.9s       created  0 new players
-4641.9s       linked   0 to existing registry entries
-4641.9s       staged   0 for review
-4641.9s       roster   525 rows for 2026-11-22
-4642.0s  $ sync_players_supabase.py
-4646.2s     registry 7349   supabase 7349   missing 0
-4646.2s  $ positions_supabase.py pull
-4649.8s     634 admin positions pulled from Supabase
-4649.8s  $ ingest_gleague.py run --season 2026-27 --only-new
-4660.6s     2026-27 schedule: 776 games, 92 final — regular 558, showcase 1, tipoff 217
-4660.6s       2026-27: nothing to fetch
-4660.6s       2026-27: nothing to parse
-4660.6s       2026-27: 0 new G League games
-4660.6s  $ ingest_twoway.py run --season 2026-27
-4715.8s     transactions: 1165 on the page (5 new) — rights_trade 209, returned 199, gl_waive 134, twoway_sign 95, allocate 95, draft 77, assign 76, recall 68, tryout 67, pool_claim 53, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 937 of 1188 this season matched to a player
-4715.8s       player movement: 10144 rows (0 new) back to 2015-07-01; 9576 matched to a player by NBA id
-4715.8s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-4715.8s       active lists: 0 new games read (241 this season)
-4715.8s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 102 days
-4715.8s  $ ingest_injuries.py daily
-4736.7s     2026-11-21: 1 reports read, 6/6 games, 67 rows, latest 11/21/26 11:45 PM
-4736.7s       2026-11-22: no games
-4736.7s       loaded 1 days, 67 rows (67 now held for them); 0 players' histories changed
-4736.7s       v2/injuries/2026-27.parquet: 2240 rows
-4736.7s  daily stats refresh: tracking and play types
-4736.7s  $ ingest_tracking.py build --season 2026-27
-4865.9s     2026-27    63709 values
-4865.9s       2026-27   tracking.parquet  474 player rows  (0 NBA ids not in the registry)
-4865.9s  $ ingest_playtypes.py build --season 2026-27
-4975.4s     2026-27 playtypes  345 player rows, 197 metrics, 0 without our id
-4975.4s       2026-27 defense    469 player rows,  57 metrics, 0 without our id
-4975.5s  changed — exporting
-4975.5s  $ export_transactions.py build --season 2026-27
-4979.6s     2026-27     878     27 KB
-4994.7s    registry 283 KB
-4996.0s    manifest: 31 seasons
-  rosters/2026-27.parquet: 667 roster spells
-4998.4s    rosters: 526 players as of 2026-11-22
-4998.9s  pushing database (241 MB)
-5109.1s  done (ok)
-===== exit 0 =====
-
-===== hourly 2026-11-22 08:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 09:47:37 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 10:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 11:46:41 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 12:53:27 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 13:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 14:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 15:46:52 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 16:42:11 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 17:47:38 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 18:40:23 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 19:48:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 20:46:43 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 21:42:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 22:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-22 23:44:12 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-23 00:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-23 01:49:15 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-23 02:50:08 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-23 03:40:11 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-23 04:45:24 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-23 05:41:58 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-23 06:51:50 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
-    conn = connection.create_connection(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 95, in create_connection
-    raise err
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 85, in create_connection
-    sock.connect(sa)
-ConnectionRefusedError: [Errno 61] Connection refused
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
-    urllib_response = conn.urlopen(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
-    retries = retries.increment(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
-    raise six.reraise(type(error), error, _stacktrace)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
-    raise value
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
-    httplib_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
-    self._validate_conn(conn)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
-    conn.connect()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
-    self.sock = conn = self._new_conn()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
-    raise NewConnectionError(
-urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x10b3992b0>: Failed to establish a new connection: [Errno 61] Connection refused
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/hourly.py", line 233, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/hourly.py", line 153, in main
-    if not N.acquire_lock(s3, bucket, log):
-  File "/Users/adamspinella/boxandone/nightly2.py", line 199, in acquire_lock
-    s3.put_object(Bucket=bucket, Key=LOCK_KEY, Body=json.dumps(_MY_LOCK).encode())
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
-    return self._make_api_call(operation_name, kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
-    http, parsed_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
-    return self._endpoint.make_request(operation_model, request_dict)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
-    return self._send_request(request_dict, operation_model)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
-    raise exception
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
-    http_response = self._send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
-    return self.http_session.send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
-    raise EndpointConnectionError(endpoint_url=request.url, error=e)
-botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/.nightly.lock"
-===== exit 1 =====
-
-===== hourly 2026-11-23 08:51:57 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
-    conn = connection.create_connection(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 95, in create_connection
-    raise err
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 85, in create_connection
-    sock.connect(sa)
-ConnectionRefusedError: [Errno 61] Connection refused
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
-    urllib_response = conn.urlopen(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
-    retries = retries.increment(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
-    raise six.reraise(type(error), error, _stacktrace)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
-    raise value
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
-    httplib_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
-    self._validate_conn(conn)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
-    conn.connect()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
-    self.sock = conn = self._new_conn()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
-    raise NewConnectionError(
-urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x10b0c62b0>: Failed to establish a new connection: [Errno 61] Connection refused
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/hourly.py", line 233, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/hourly.py", line 153, in main
-    if not N.acquire_lock(s3, bucket, log):
-  File "/Users/adamspinella/boxandone/nightly2.py", line 199, in acquire_lock
-    s3.put_object(Bucket=bucket, Key=LOCK_KEY, Body=json.dumps(_MY_LOCK).encode())
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
-    return self._make_api_call(operation_name, kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
-    http, parsed_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
-    return self._endpoint.make_request(operation_model, request_dict)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
-    return self._send_request(request_dict, operation_model)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
-    raise exception
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
-    http_response = self._send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
-    return self.http_session.send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
-    raise EndpointConnectionError(endpoint_url=request.url, error=e)
-botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/.nightly.lock"
-===== exit 1 =====
-
-===== hourly 2026-11-23 10:51:20 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
-    conn = connection.create_connection(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 72, in create_connection
-    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-socket.gaierror: [Errno 8] nodename nor servname provided, or not known
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
-    urllib_response = conn.urlopen(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
-    retries = retries.increment(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
-    raise six.reraise(type(error), error, _stacktrace)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
-    raise value
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
-    httplib_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
-    self._validate_conn(conn)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
-    conn.connect()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
-    self.sock = conn = self._new_conn()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
-    raise NewConnectionError(
-urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x1070aa2b0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/hourly.py", line 233, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/hourly.py", line 153, in main
-    if not N.acquire_lock(s3, bucket, log):
-  File "/Users/adamspinella/boxandone/nightly2.py", line 199, in acquire_lock
-    s3.put_object(Bucket=bucket, Key=LOCK_KEY, Body=json.dumps(_MY_LOCK).encode())
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
-    return self._make_api_call(operation_name, kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
-    http, parsed_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
-    return self._endpoint.make_request(operation_model, request_dict)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
-    return self._send_request(request_dict, operation_model)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
-    raise exception
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
-    http_response = self._send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
-    return self.http_session.send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
-    raise EndpointConnectionError(endpoint_url=request.url, error=e)
-botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/.nightly.lock"
-===== exit 1 =====
-
-===== hourly 2026-11-23 14:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.9s  pulling database (246 MB)
- 665.6s  $ ingest_transactions.py build --season 2026-27 --force
- 685.7s     2026-27     880 transactions    960 items
- 685.7s       880 transactions, 960 items
- 685.7s       323 player references not in the registry — mostly people who
- 685.7s       were signed and waived without ever playing a game.
- 686.4s  stats.nba.com reachable
- 686.4s  $ ingest_rosters.py build --season 2026-27
- 742.6s     fetching 30 rosters…
- 742.6s       525 players on rosters
- 742.6s       created  0 new players
- 742.6s       linked   0 to existing registry entries
- 742.6s       staged   0 for review
- 742.6s       roster   525 rows for 2026-11-23
- 742.8s  $ sync_players_supabase.py
- 746.8s     registry 7351   supabase 7351   missing 0
- 746.8s  $ positions_supabase.py pull
- 750.3s     634 admin positions pulled from Supabase
- 750.3s  $ ingest_gleague.py run --season 2026-27 --only-new
- 761.1s     2026-27 schedule: 776 games, 98 final — regular 558, showcase 1, tipoff 217
- 761.1s       2026-27: nothing to fetch
- 761.1s       2026-27: nothing to parse
- 761.1s       2026-27: 0 new G League games
- 761.1s  $ ingest_twoway.py run --season 2026-27
- 804.9s     transactions: 1182 on the page (3 new) — rights_trade 216, returned 204, gl_waive 134, allocate 99, twoway_sign 95, assign 77, draft 73, tryout 70, recall 69, pool_claim 53, twoway_end 38, gl_trade 16, gl_terminate 13, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 944 of 1191 this season matched to a player
- 804.9s       player movement: 10145 rows (1 new) back to 2015-07-01; 9577 matched to a player by NBA id
- 804.9s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
- 804.9s       active lists: 0 new games read (248 this season)
- 804.9s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 101 days
- 804.9s  $ ingest_injuries.py daily
- 824.3s     2026-11-22: 1 reports read, 7/7 games, 84 rows, latest 11/22/26 11:45 PM
- 824.3s       2026-11-23: no games
- 824.3s       loaded 1 days, 84 rows (84 now held for them); 0 players' histories changed
- 824.3s       1 names not matched to a player (most listed first):
- 824.3s         Holland II, Ronald           DET  1
- 824.3s       v2/injuries/2026-27.parquet: 2324 rows
- 824.3s  daily stats refresh: tracking and play types
- 824.3s  $ ingest_tracking.py build --season 2026-27
- 936.8s     2026-27    63755 values
- 936.8s       2026-27   tracking.parquet  474 player rows  (0 NBA ids not in the registry)
- 936.8s  $ ingest_playtypes.py build --season 2026-27
-1056.5s     2026-27 playtypes  346 player rows, 197 metrics, 0 without our id
-1056.5s       2026-27 defense    469 player rows,  57 metrics, 0 without our id
-1056.6s  changed — exporting
-1056.6s  $ export_transactions.py build --season 2026-27
-1059.9s     2026-27     878     27 KB
-1075.0s    registry 283 KB
-1075.7s    manifest: 31 seasons
-  rosters/2026-27.parquet: 667 roster spells
-1076.9s    rosters: 526 players as of 2026-11-23
-1140.7s  pushing database (246 MB)
-
-===== hourly 2026-11-23 15:49:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.1s  pulling database (246 MB)
-9989.9s  EXCEPTION: Contents of stored object "v2/db/boxandone.duckdb" in bucket "box-and-one-stats" did not match expected ETag.
-===== exit 1 =====
-
-===== hourly 2026-11-23 18:51:28 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.1s  pulling database (246 MB)
-8347.3s  EXCEPTION: Contents of stored object "v2/db/boxandone.duckdb" in bucket "box-and-one-stats" did not match expected ETag.
-===== exit 1 =====
-
-===== hourly 2026-11-23 21:44:19 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
- 403.9s  pulling database (246 MB)
-28837.0s  EXCEPTION: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/boxandone.duckdb"
-===== exit 1 =====
-
-===== hourly 2026-11-24 06:49:29 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.9s  pulling database (250 MB)
- 480.8s  $ ingest_transactions.py build --season 2026-27 --force
- 498.2s     2026-27     880 transactions    960 items
- 498.2s       880 transactions, 960 items
- 498.2s       323 player references not in the registry — mostly people who
- 498.2s       were signed and waived without ever playing a game.
- 499.0s  stats.nba.com reachable
- 499.0s  $ ingest_rosters.py build --season 2026-27
- 546.7s     fetching 30 rosters…
- 546.7s       526 players on rosters
- 546.7s       created  0 new players
- 546.7s       linked   0 to existing registry entries
- 546.7s       staged   0 for review
- 546.7s       roster   526 rows for 2026-11-24
- 546.8s  $ sync_players_supabase.py
- 550.4s     registry 7351   supabase 7351   missing 0
- 550.4s  $ positions_supabase.py pull
- 553.6s     634 admin positions pulled from Supabase
- 553.7s  $ ingest_gleague.py run --season 2026-27 --only-new
- 564.5s     2026-27 schedule: 776 games, 99 final — regular 558, showcase 1, tipoff 217
- 564.5s       2026-27: nothing to fetch
- 564.5s       2026-27: nothing to parse
- 564.5s       2026-27: 0 new G League games
- 564.5s  $ ingest_twoway.py run --season 2026-27
- 612.3s     transactions: 1168 on the page (0 new) — rights_trade 209, returned 200, gl_waive 134, twoway_sign 95, allocate 95, draft 77, assign 76, recall 69, tryout 67, pool_claim 54, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 944 of 1191 this season matched to a player
- 612.3s       player movement: 10145 rows (0 new) back to 2015-07-01; 9577 matched to a player by NBA id
- 612.3s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
- 612.3s       active lists: 0 new games read (258 this season)
- 612.3s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 100 days
- 612.3s  $ ingest_injuries.py daily
- 630.5s     2026-11-23: 1 reports read, 10/10 games, 100 rows, latest 11/23/26 11:45 PM
- 630.5s       2026-11-24: no games
- 630.5s       loaded 1 days, 100 rows (100 now held for them); 0 players' histories changed
- 630.5s       1 names not matched to a player (most listed first):
- 630.5s         Udeh Jr., Ernest             CLE  1
- 630.5s       v2/injuries/2026-27.parquet: 2424 rows
- 630.5s  daily stats refresh: tracking and play types
- 630.5s  $ ingest_tracking.py build --season 2026-27
- 752.8s     2026-27    63853 values
- 752.8s       2026-27   tracking.parquet  481 player rows  (0 NBA ids not in the registry)
- 752.8s  $ ingest_playtypes.py build --season 2026-27
- 861.4s     2026-27 playtypes  346 player rows, 197 metrics, 0 without our id
- 861.4s       2026-27 defense    474 player rows,  57 metrics, 0 without our id
- 861.5s  changed — exporting
- 861.5s  $ export_transactions.py build --season 2026-27
- 865.0s     2026-27     878     27 KB
- 880.6s    registry 283 KB
- 881.4s    manifest: 31 seasons
-  rosters/2026-27.parquet: 667 roster spells
- 882.5s    rosters: 526 players as of 2026-11-24
-1022.3s  pushing database (250 MB)
-
-===== hourly 2026-11-24 07:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.2s  stale lock (48 min old) — taking it
-   0.9s  pulling database (250 MB)
- 315.3s  $ ingest_transactions.py build --season 2026-27 --force
- 332.2s     2026-27     880 transactions    960 items
- 332.2s       880 transactions, 960 items
- 332.2s       323 player references not in the registry — mostly people who
- 332.2s       were signed and waived without ever playing a game.
- 332.6s  stats.nba.com reachable
- 332.6s  $ ingest_rosters.py build --season 2026-27
- 377.9s     fetching 30 rosters…
- 377.9s       526 players on rosters
- 377.9s       created  0 new players
- 377.9s       linked   0 to existing registry entries
- 377.9s       staged   0 for review
- 377.9s       roster   526 rows for 2026-11-24
- 378.0s  $ sync_players_supabase.py
- 381.3s     registry 7351   supabase 7351   missing 0
- 381.3s  $ positions_supabase.py pull
- 384.8s     634 admin positions pulled from Supabase
- 384.8s  $ ingest_gleague.py run --season 2026-27 --only-new
- 395.3s     2026-27 schedule: 776 games, 99 final — regular 558, showcase 1, tipoff 217
- 395.3s       2026-27: nothing to fetch
- 395.3s       2026-27: nothing to parse
- 395.3s       2026-27: 0 new G League games
- 395.3s  $ ingest_twoway.py run --season 2026-27
- 439.3s     transactions: 1168 on the page (0 new) — rights_trade 209, returned 200, gl_waive 134, twoway_sign 95, allocate 95, draft 77, assign 76, recall 69, tryout 67, pool_claim 54, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 944 of 1191 this season matched to a player
- 439.3s       player movement: 10145 rows (0 new) back to 2015-07-01; 9577 matched to a player by NBA id
- 439.3s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
- 439.3s       active lists: 0 new games read (258 this season)
- 439.3s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 100 days
- 439.3s  $ ingest_injuries.py daily
- 455.9s     2026-11-23: 1 reports read, 10/10 games, 100 rows, latest 11/23/26 11:45 PM
- 455.9s       2026-11-24: no games
- 455.9s       loaded 1 days, 100 rows (100 now held for them); 0 players' histories changed
- 455.9s       1 names not matched to a player (most listed first):
- 455.9s         Udeh Jr., Ernest             CLE  1
- 455.9s       v2/injuries/2026-27.parquet: 2424 rows
- 456.0s  no change — nothing pushed
-===== exit 0 =====
-
-===== hourly 2026-11-24 08:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 09:40:18 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 10:44:36 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 11:48:18 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 12:43:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 13:45:47 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 14:47:38 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 15:43:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 16:47:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 17:49:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 18:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 19:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 20:51:31 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 21:48:18 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 22:50:46 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-24 23:39:55 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 00:53:08 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-25 01:37:30 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-25 02:41:47 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-25 03:47:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-25 04:54:33 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-25 05:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-25 06:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   3.9s  pulling database (248 MB)
-  30.6s  $ ingest_transactions.py build --season 2026-27 --force
-  55.1s     2026-27     882 transactions    962 items
-  55.1s       882 transactions, 962 items
-  55.1s       323 player references not in the registry — mostly people who
-  55.1s       were signed and waived without ever playing a game.
-  58.0s  stats.nba.com reachable
-  58.0s  $ ingest_rosters.py build --season 2026-27
- 143.5s     fetching 30 rosters…
- 143.5s       525 players on rosters
- 143.5s       created  0 new players
- 143.5s       linked   0 to existing registry entries
- 143.5s       staged   0 for review
- 143.5s       roster   525 rows for 2026-11-25
- 143.7s  $ sync_players_supabase.py
- 163.2s     registry 7352   supabase 7352   missing 0
- 163.2s  $ positions_supabase.py pull
- 169.8s     634 admin positions pulled from Supabase
- 169.8s  $ ingest_gleague.py run --season 2026-27 --only-new
- 183.9s     2026-27 schedule: 776 games, 102 final — regular 558, showcase 1, tipoff 217
- 183.9s       2026-27: nothing to fetch
- 183.9s       2026-27: nothing to parse
- 183.9s       2026-27: 0 new G League games
- 183.9s  $ ingest_twoway.py run --season 2026-27
- 266.8s     https://basketball.realgm.com/gleague/transactions/league: HTTP 403
- 266.8s         https://basketball.realgm.com/gleague/transactions/league: HTTP 403
- 266.8s         https://basketball.realgm.com/gleague/transactions/league: HTTP 403
- 266.8s       transactions: page unavailable — nothing changed
- 266.8s       player movement: 10146 rows (0 new) back to 2015-07-01; 9578 matched to a player by NBA id
- 266.8s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
- 266.8s       active lists: 0 new games read (261 this season)
- 266.8s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 99 days
- 266.8s  $ ingest_injuries.py daily
- 309.3s     2026-11-24: 1 reports read, 3/3 games, 27 rows, latest 11/24/26 11:45 PM
- 309.3s       2026-11-25: no games
- 309.3s       loaded 1 days, 27 rows (27 now held for them); 0 players' histories changed
- 309.3s       v2/injuries/2026-27.parquet: 2451 rows
- 309.3s  daily stats refresh: tracking and play types
- 309.3s  $ ingest_tracking.py build --season 2026-27
- 462.2s     2026-27    64488 values
- 462.2s       2026-27   tracking.parquet  481 player rows  (0 NBA ids not in the registry)
- 462.2s  $ ingest_playtypes.py build --season 2026-27
- 640.6s     2026-27 playtypes  346 player rows, 197 metrics, 0 without our id
- 640.6s       2026-27 defense    475 player rows,  57 metrics, 0 without our id
- 640.8s  changed — exporting
- 640.8s  $ export_transactions.py build --season 2026-27
- 647.3s     2026-27     880     27 KB
- 702.4s    registry 283 KB
- 704.4s    manifest: 31 seasons
-  rosters/2026-27.parquet: 668 roster spells
- 707.8s    rosters: 526 players as of 2026-11-25
- 710.0s  pushing database (248 MB)
- 798.4s  done (ok)
-===== exit 0 =====
-
-===== hourly 2026-11-25 07:44:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 08:46:47 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 09:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 10:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 11:46:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 12:38:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 13:44:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 14:45:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 15:46:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 16:38:22 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 17:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 18:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 19:37:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 20:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 21:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 22:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-25 23:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-already ran today — nothing to do
-===== exit 0 =====
-
-===== hourly 2026-11-26 00:47:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-26 01:48:44 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-26 02:47:21 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-26 03:37:26 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-26 04:50:49 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-26 05:41:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-26 06:51:31 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-1023.0s  pulling database (254 MB)
-
-===== hourly 2026-11-26 07:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   2.1s  another run started 28 min ago (Adams-MacBook-Air.local) — exiting
-===== exit 0 =====
-
-===== hourly 2026-11-26 08:49:27 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-4459.1s  pulling database (254 MB)
-16337.8s  $ ingest_transactions.py build --season 2026-27 --force
-16361.0s     2026-27     882 transactions    962 items
-16361.0s       882 transactions, 962 items
-16361.0s       323 player references not in the registry — mostly people who
-16361.0s       were signed and waived without ever playing a game.
-16361.4s  stats.nba.com reachable
-16361.4s  $ ingest_rosters.py build --season 2026-27
-16412.1s     fetching 30 rosters…
-16412.1s       526 players on rosters
-16412.1s       created  0 new players
-16412.1s       linked   0 to existing registry entries
-16412.1s       staged   0 for review
-16412.1s       roster   526 rows for 2026-11-26
-16412.2s  $ sync_players_supabase.py
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-26 13:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.6s  stale lock (213 min old) — taking it
-   1.2s  pulling database (254 MB)
- 807.5s  $ ingest_transactions.py build --season 2026-27 --force
- 829.0s     2026-27     882 transactions    962 items
- 829.0s       882 transactions, 962 items
- 829.0s       323 player references not in the registry — mostly people who
- 829.0s       were signed and waived without ever playing a game.
- 829.4s  stats.nba.com reachable
- 829.4s  $ ingest_rosters.py build --season 2026-27
- 884.3s     fetching 30 rosters…
- 884.3s       526 players on rosters
- 884.3s       created  0 new players
- 884.3s       linked   0 to existing registry entries
- 884.3s       staged   0 for review
- 884.3s       roster   526 rows for 2026-11-26
- 884.5s  $ sync_players_supabase.py
- 894.3s     registry 7354   supabase 7354   missing 0
- 894.3s  $ positions_supabase.py pull
- 898.4s     634 admin positions pulled from Supabase
- 898.4s  $ ingest_gleague.py run --season 2026-27 --only-new
- 911.1s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
- 911.1s       2026-27: nothing to fetch
- 911.1s       2026-27: nothing to parse
- 911.1s       2026-27: 0 new G League games
- 911.1s  $ ingest_twoway.py run --season 2026-27
- 971.8s     transactions: 1203 on the page (35 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
- 971.8s       player movement: 10148 rows (1 new) back to 2015-07-01; 9580 matched to a player by NBA id
- 971.8s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
- 971.8s       active lists: 0 new games read (270 this season)
- 971.8s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
- 971.8s  $ ingest_injuries.py daily
- 996.8s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
- 996.8s       2026-11-26: no games
- 996.8s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
- 996.8s       1 names not matched to a player (most listed first):
- 996.8s         Udeh Jr., Ernest             CLE  1
- 996.8s       v2/injuries/2026-27.parquet: 2531 rows
- 996.8s  daily stats refresh: tracking and play types
- 996.8s  $ ingest_tracking.py build --season 2026-27
-1145.0s     2026-27    64710 values
-1145.0s       2026-27   tracking.parquet  482 player rows  (0 NBA ids not in the registry)
-1145.0s  $ ingest_playtypes.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-26 14:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.7s  another run started 5 min ago (45884259318) — exiting
-===== exit 0 =====
-
-===== hourly 2026-11-26 15:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   2.9s  pulling database (254 MB)
-
-===== hourly 2026-11-26 17:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   3.1s  pulling database (254 MB)
- 930.9s  $ ingest_transactions.py build --season 2026-27 --force
- 954.5s     2026-27     882 transactions    962 items
- 954.5s       882 transactions, 962 items
- 954.5s       323 player references not in the registry — mostly people who
- 954.5s       were signed and waived without ever playing a game.
- 956.9s  stats.nba.com reachable
- 956.9s  $ ingest_rosters.py build --season 2026-27
-1051.9s     fetching 30 rosters…
-1051.9s       526 players on rosters
-1051.9s       created  0 new players
-1051.9s       linked   0 to existing registry entries
-1051.9s       staged   0 for review
-1051.9s       roster   526 rows for 2026-11-26
-1052.0s  $ sync_players_supabase.py
-1072.6s     registry 7354   supabase 7354   missing 0
-1072.6s  $ positions_supabase.py pull
-1078.6s     634 admin positions pulled from Supabase
-1078.6s  $ ingest_gleague.py run --season 2026-27 --only-new
-1094.7s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
-1094.7s       2026-27: nothing to fetch
-1094.7s       2026-27: nothing to parse
-1094.7s       2026-27: 0 new G League games
-1094.7s  $ ingest_twoway.py run --season 2026-27
-1155.4s     transactions: 1203 on the page (0 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
-1155.4s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
-1155.4s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1155.4s       active lists: 0 new games read (270 this season)
-1155.4s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
-1155.4s  $ ingest_injuries.py daily
-1189.0s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
-1189.0s       2026-11-26: no games
-1189.0s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
-1189.0s       1 names not matched to a player (most listed first):
-1189.0s         Udeh Jr., Ernest             CLE  1
-1189.0s       v2/injuries/2026-27.parquet: 2531 rows
-1189.0s  daily stats refresh: tracking and play types
-1189.0s  $ ingest_tracking.py build --season 2026-27
-
-===== hourly 2026-11-26 18:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   2.3s  stale lock (60 min old) — taking it
-   3.6s  pulling database (254 MB)
- 833.2s  $ ingest_transactions.py build --season 2026-27 --force
- 859.8s     2026-27     882 transactions    962 items
- 859.8s       882 transactions, 962 items
- 859.8s       323 player references not in the registry — mostly people who
- 859.8s       were signed and waived without ever playing a game.
- 862.5s  stats.nba.com reachable
- 862.5s  $ ingest_rosters.py build --season 2026-27
- 947.4s     fetching 30 rosters…
- 947.4s       526 players on rosters
- 947.4s       created  0 new players
- 947.4s       linked   0 to existing registry entries
- 947.4s       staged   0 for review
- 947.4s       roster   526 rows for 2026-11-26
- 947.5s  $ sync_players_supabase.py
- 962.7s     registry 7354   supabase 7354   missing 0
- 962.7s  $ positions_supabase.py pull
- 967.7s     634 admin positions pulled from Supabase
- 967.7s  $ ingest_gleague.py run --season 2026-27 --only-new
- 983.9s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
- 983.9s       2026-27: nothing to fetch
- 983.9s       2026-27: nothing to parse
- 983.9s       2026-27: 0 new G League games
- 983.9s  $ ingest_twoway.py run --season 2026-27
-1051.4s     transactions: 1203 on the page (0 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
-1051.4s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
-1051.4s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1051.4s       active lists: 0 new games read (270 this season)
-1051.4s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
-1051.4s  $ ingest_injuries.py daily
-1075.5s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
-1075.5s       2026-11-26: no games
-1075.5s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
-1075.5s       1 names not matched to a player (most listed first):
-1075.5s         Udeh Jr., Ernest             CLE  1
-1075.5s       v2/injuries/2026-27.parquet: 2531 rows
-1075.5s  daily stats refresh: tracking and play types
-1075.5s  $ ingest_tracking.py build --season 2026-27
-
-===== hourly 2026-11-26 19:51:55 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-  95.2s  stale lock (76 min old) — taking it
-  96.4s  pulling database (254 MB)
- 961.0s  $ ingest_transactions.py build --season 2026-27 --force
- 983.9s     2026-27     882 transactions    962 items
- 983.9s       882 transactions, 962 items
- 983.9s       323 player references not in the registry — mostly people who
- 983.9s       were signed and waived without ever playing a game.
- 984.7s  stats.nba.com reachable
- 984.7s  $ ingest_rosters.py build --season 2026-27
-1040.8s     fetching 30 rosters…
-1040.8s       526 players on rosters
-1040.8s       created  0 new players
-1040.8s       linked   0 to existing registry entries
-1040.8s       staged   0 for review
-1040.8s       roster   526 rows for 2026-11-26
-1041.0s  $ sync_players_supabase.py
-1045.6s     registry 7354   supabase 7354   missing 0
-1045.6s  $ positions_supabase.py pull
-1050.3s     634 admin positions pulled from Supabase
-1050.3s  $ ingest_gleague.py run --season 2026-27 --only-new
-1064.5s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
-1064.5s       2026-27: nothing to fetch
-1064.5s       2026-27: nothing to parse
-1064.5s       2026-27: 0 new G League games
-1064.5s  $ ingest_twoway.py run --season 2026-27
-1122.6s     transactions: 1203 on the page (0 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
-1122.6s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
-1122.6s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1122.6s       active lists: 0 new games read (270 this season)
-1122.6s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
-1122.6s  $ ingest_injuries.py daily
-1145.2s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
-1145.2s       2026-11-26: no games
-1145.2s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
-1145.2s       1 names not matched to a player (most listed first):
-1145.2s         Udeh Jr., Ernest             CLE  1
-1145.2s       v2/injuries/2026-27.parquet: 2531 rows
-1145.2s  daily stats refresh: tracking and play types
-1145.2s  $ ingest_tracking.py build --season 2026-27
-1278.7s     2026-27    64710 values
-1278.7s       2026-27   tracking.parquet  482 player rows  (0 NBA ids not in the registry)
-1278.7s  $ ingest_playtypes.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-26 20:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.1s  stale lock (44 min old) — taking it
-   2.1s  pulling database (254 MB)
-
-===== hourly 2026-11-26 21:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.6s  stale lock (60 min old) — taking it
-   2.9s  pulling database (254 MB)
- 794.8s  $ ingest_transactions.py build --season 2026-27 --force
- 815.0s     2026-27     882 transactions    962 items
- 815.0s       882 transactions, 962 items
- 815.0s       323 player references not in the registry — mostly people who
- 815.0s       were signed and waived without ever playing a game.
- 816.3s  stats.nba.com reachable
- 816.3s  $ ingest_rosters.py build --season 2026-27
- 891.9s     fetching 30 rosters…
- 891.9s       526 players on rosters
- 891.9s       created  0 new players
- 891.9s       linked   0 to existing registry entries
- 891.9s       staged   0 for review
- 891.9s       roster   526 rows for 2026-11-26
- 892.0s  $ sync_players_supabase.py
- 903.7s     registry 7354   supabase 7354   missing 0
- 903.7s  $ positions_supabase.py pull
- 907.9s     634 admin positions pulled from Supabase
- 907.9s  $ ingest_gleague.py run --season 2026-27 --only-new
- 919.4s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
- 919.4s       2026-27: nothing to fetch
- 919.4s       2026-27: nothing to parse
- 919.4s       2026-27: 0 new G League games
- 919.4s  $ ingest_twoway.py run --season 2026-27
- 975.5s     transactions: 1203 on the page (0 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
- 975.5s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
- 975.5s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
- 975.5s       active lists: 0 new games read (270 this season)
- 975.5s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
- 975.5s  $ ingest_injuries.py daily
-1009.1s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
-1009.1s       2026-11-26: no games
-1009.1s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
-1009.1s       1 names not matched to a player (most listed first):
-1009.1s         Udeh Jr., Ernest             CLE  1
-1009.1s       v2/injuries/2026-27.parquet: 2531 rows
-1009.1s  daily stats refresh: tracking and play types
-1009.1s  $ ingest_tracking.py build --season 2026-27
-1168.7s     2026-27    64710 values
-1168.7s       2026-27   tracking.parquet  482 player rows  (0 NBA ids not in the registry)
-1168.7s  $ ingest_playtypes.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-26 22:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.8s  stale lock (60 min old) — taking it
-   3.4s  pulling database (254 MB)
- 825.2s  $ ingest_transactions.py build --season 2026-27 --force
- 847.0s     2026-27     882 transactions    962 items
- 847.0s       882 transactions, 962 items
- 847.0s       323 player references not in the registry — mostly people who
- 847.0s       were signed and waived without ever playing a game.
- 849.2s  stats.nba.com reachable
- 849.2s  $ ingest_rosters.py build --season 2026-27
- 924.2s     fetching 30 rosters…
- 924.2s       526 players on rosters
- 924.2s       created  0 new players
- 924.2s       linked   0 to existing registry entries
- 924.2s       staged   0 for review
- 924.2s       roster   526 rows for 2026-11-26
- 924.3s  $ sync_players_supabase.py
- 938.0s     registry 7354   supabase 7354   missing 0
- 938.0s  $ positions_supabase.py pull
- 944.3s     634 admin positions pulled from Supabase
- 944.3s  $ ingest_gleague.py run --season 2026-27 --only-new
- 960.5s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
- 960.5s       2026-27: nothing to fetch
- 960.5s       2026-27: nothing to parse
- 960.5s       2026-27: 0 new G League games
- 960.5s  $ ingest_twoway.py run --season 2026-27
-1021.4s     transactions: 1203 on the page (0 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
-1021.4s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
-1021.4s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1021.4s       active lists: 0 new games read (270 this season)
-1021.4s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
-1021.4s  $ ingest_injuries.py daily
-1054.8s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
-1054.8s       2026-11-26: no games
-1054.8s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
-1054.8s       1 names not matched to a player (most listed first):
-1054.8s         Udeh Jr., Ernest             CLE  1
-1054.8s       v2/injuries/2026-27.parquet: 2531 rows
-1054.8s  daily stats refresh: tracking and play types
-1054.8s  $ ingest_tracking.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-26 23:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   3.1s  pulling database (254 MB)
- 915.2s  $ ingest_transactions.py build --season 2026-27 --force
- 989.0s     2026-27     882 transactions    962 items
- 989.0s       882 transactions, 962 items
- 989.0s       323 player references not in the registry — mostly people who
- 989.0s       were signed and waived without ever playing a game.
- 990.3s  stats.nba.com reachable
- 990.3s  $ ingest_rosters.py build --season 2026-27
-1048.0s     fetching 30 rosters…
-1048.0s       526 players on rosters
-1048.0s       created  0 new players
-1048.0s       linked   0 to existing registry entries
-1048.0s       staged   0 for review
-1048.0s       roster   526 rows for 2026-11-26
-1048.2s  $ sync_players_supabase.py
-1054.6s     registry 7354   supabase 7354   missing 0
-1054.6s  $ positions_supabase.py pull
-1060.3s     634 admin positions pulled from Supabase
-1060.3s  $ ingest_gleague.py run --season 2026-27 --only-new
-1074.5s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
-1074.5s       2026-27: nothing to fetch
-1074.5s       2026-27: nothing to parse
-1074.5s       2026-27: 0 new G League games
-1074.5s  $ ingest_twoway.py run --season 2026-27
-1144.2s     https://basketball.realgm.com/gleague/transactions/league: HTTP 403
-1144.2s       transactions: 1203 on the page (0 new) — rights_trade 209, returned 201, gl_waive 142, twoway_sign 95, allocate 95, assign 85, recall 79, draft 77, tryout 67, pool_claim 61, twoway_end 38, gl_trade 15, gl_terminate 14, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 979 of 1226 this season matched to a player
-1144.2s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
-1144.2s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1144.2s       active lists: 0 new games read (270 this season)
-1144.2s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 98 days
-1144.2s  $ ingest_injuries.py daily
-1167.0s     2026-11-25: 1 reports read, 9/9 games, 80 rows, latest 11/25/26 11:45 PM
-1167.0s       2026-11-26: no games
-1167.0s       loaded 1 days, 80 rows (80 now held for them); 0 players' histories changed
-1167.0s       1 names not matched to a player (most listed first):
-1167.0s         Udeh Jr., Ernest             CLE  1
-1167.0s       v2/injuries/2026-27.parquet: 2531 rows
-1167.0s  daily stats refresh: tracking and play types
-1167.0s  $ ingest_tracking.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-27 00:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-27 01:37:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-27 02:45:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-27 03:45:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-27 04:53:12 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-27 05:43:57 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-27 06:49:07 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-1261.5s  pulling database (254 MB)
-2092.6s  $ ingest_transactions.py build --season 2026-27 --force
-2113.4s     2026-27     882 transactions    962 items
-2113.4s       882 transactions, 962 items
-2113.4s       323 player references not in the registry — mostly people who
-2113.4s       were signed and waived without ever playing a game.
-2114.2s  stats.nba.com reachable
-2114.2s  $ ingest_rosters.py build --season 2026-27
-2161.8s     fetching 30 rosters…
-2161.8s       526 players on rosters
-2161.8s       created  0 new players
-2161.8s       linked   0 to existing registry entries
-2161.8s       staged   0 for review
-2161.8s       roster   526 rows for 2026-11-27
-2162.0s  $ sync_players_supabase.py
-2165.7s     registry 7354   supabase 7354   missing 0
-2165.7s  $ positions_supabase.py pull
-2169.7s     634 admin positions pulled from Supabase
-2169.7s  $ ingest_gleague.py run --season 2026-27 --only-new
-2183.2s     2026-27 schedule: 776 games, 105 final — regular 558, showcase 1, tipoff 217
-2183.2s       2026-27: nothing to fetch
-2183.2s       2026-27: nothing to parse
-2183.2s       2026-27: 0 new G League games
-2183.2s  $ ingest_twoway.py run --season 2026-27
-2237.3s     transactions: 1232 on the page (15 new) — rights_trade 218, returned 205, gl_waive 144, allocate 99, twoway_sign 95, assign 90, recall 85, draft 73, tryout 70, pool_claim 60, twoway_end 38, gl_trade 17, gl_terminate 13, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 994 of 1241 this season matched to a player
-2237.3s       player movement: 10148 rows (0 new) back to 2015-07-01; 9580 matched to a player by NBA id
-2237.3s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-2237.3s       active lists: 0 new games read (270 this season)
-2237.3s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 97 days
-2237.3s  $ ingest_injuries.py daily
-2239.0s     2026-11-26: no games
-2239.0s       2026-11-27: no games
-2239.0s  daily stats refresh: tracking and play types
-2239.0s  $ ingest_tracking.py build --season 2026-27
-2370.4s     2026-27    64710 values
-2370.4s       2026-27   tracking.parquet  482 player rows  (0 NBA ids not in the registry)
-2370.4s  $ ingest_playtypes.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-27 07:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.7s  another run started 27 min ago (Adams-MacBook-Air.local) — exiting
-===== exit 0 =====
-
-===== hourly 2026-11-27 08:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.4s  stale lock (87 min old) — taking it
-   1.1s  pulling database (254 MB)
-1272.7s  $ ingest_transactions.py build --season 2026-27 --force
-1295.5s     2026-27     882 transactions    962 items
-1295.5s       882 transactions, 962 items
-1295.5s       323 player references not in the registry — mostly people who
-1295.5s       were signed and waived without ever playing a game.
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-27 09:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.9s  pulling database (254 MB)
-
-===== hourly 2026-11-27 11:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.7s  stale lock (120 min old) — taking it
-   1.8s  pulling database (254 MB)
-10791.0s  EXCEPTION: Contents of stored object "v2/db/boxandone.duckdb" in bucket "box-and-one-stats" did not match expected ETag.
-===== exit 1 =====
-
-===== hourly 2026-11-27 14:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.3s  pulling database (254 MB)
-12380.7s  EXCEPTION: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/boxandone.duckdb"
-===== exit 1 =====
-
-===== hourly 2026-11-27 18:48:09 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
-    conn = connection.create_connection(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 72, in create_connection
-    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
-    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
-socket.gaierror: [Errno 8] nodename nor servname provided, or not known
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
-    urllib_response = conn.urlopen(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
-    retries = retries.increment(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
-    raise six.reraise(type(error), error, _stacktrace)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
-    raise value
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
-    httplib_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
-    self._validate_conn(conn)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
-    conn.connect()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
-    self.sock = conn = self._new_conn()
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
-    raise NewConnectionError(
-urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x108b332b0>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/hourly.py", line 233, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/hourly.py", line 153, in main
-    if not N.acquire_lock(s3, bucket, log):
-  File "/Users/adamspinella/boxandone/nightly2.py", line 199, in acquire_lock
-    s3.put_object(Bucket=bucket, Key=LOCK_KEY, Body=json.dumps(_MY_LOCK).encode())
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
-    return self._make_api_call(operation_name, kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
-    http, parsed_response = self._make_request(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
-    return self._endpoint.make_request(operation_model, request_dict)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
-    return self._send_request(request_dict, operation_model)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
-    raise exception
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
-    http_response = self._send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
-    return self.http_session.send(request)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
-    raise EndpointConnectionError(endpoint_url=request.url, error=e)
-botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/.nightly.lock"
-===== exit 1 =====
-
-===== hourly 2026-11-27 20:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.1s  pulling database (254 MB)
- 828.1s  $ ingest_transactions.py build --season 2026-27 --force
- 851.9s     2026-27     882 transactions    962 items
- 851.9s       882 transactions, 962 items
- 851.9s       323 player references not in the registry — mostly people who
- 851.9s       were signed and waived without ever playing a game.
- 852.4s  stats.nba.com reachable
- 852.4s  $ ingest_rosters.py build --season 2026-27
- 928.7s     fetching 30 rosters…
- 928.7s       527 players on rosters
- 928.7s       created  0 new players
- 928.7s       linked   0 to existing registry entries
- 928.7s       staged   0 for review
- 928.7s       roster   527 rows for 2026-11-27
- 928.9s  $ sync_players_supabase.py
- 939.5s     registry 7354   supabase 7354   missing 0
- 939.5s  $ positions_supabase.py pull
- 945.0s     634 admin positions pulled from Supabase
- 945.0s  $ ingest_gleague.py run --season 2026-27 --only-new
- 976.3s     2026-27 schedule: 776 games, 107 final — regular 558, showcase 1, tipoff 217
- 976.3s       2026-27: fetching 2 games (box score and play-by-play)
- 976.3s       2026-27: fetched 2, failed 0
- 976.3s       2026-27: parsed 2 games, 45 player lines, 350 shots, 1 people not yet in the registry (run: players)
- 976.3s       2026-27: 2 new G League games
- 976.3s       2026-27: exported season files and 44 player game logs
- 976.3s  $ ingest_twoway.py run --season 2026-27
-1031.4s     transactions: 1232 on the page (0 new) — rights_trade 218, returned 205, gl_waive 144, allocate 99, twoway_sign 95, assign 90, recall 85, draft 73, tryout 70, pool_claim 60, twoway_end 38, gl_trade 17, gl_terminate 13, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 994 of 1241 this season matched to a player
-1031.4s       player movement: 10149 rows (0 new) back to 2015-07-01; 9581 matched to a player by NBA id
-1031.4s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1031.4s       active lists: 0 new games read (270 this season)
-1031.4s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 97 days
-1031.4s  $ ingest_injuries.py daily
-1034.2s     2026-11-26: no games
-1034.2s       2026-11-27: no games
-1034.2s  daily stats refresh: tracking and play types
-1034.2s  $ ingest_tracking.py build --season 2026-27
-1177.7s     2026-27    64710 values
-1177.7s       2026-27   tracking.parquet  482 player rows  (0 NBA ids not in the registry)
-1177.7s  $ ingest_playtypes.py build --season 2026-27
-stopped after 20 minutes (laptop asleep, or a call that never answered)
-
-===== hourly 2026-11-27 21:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   0.6s  stale lock (60 min old) — taking it
-   1.4s  pulling database (254 MB)
- 804.2s  $ ingest_transactions.py build --season 2026-27 --force
- 825.4s     2026-27     882 transactions    962 items
- 825.4s       882 transactions, 962 items
- 825.4s       323 player references not in the registry — mostly people who
- 825.4s       were signed and waived without ever playing a game.
- 827.0s  stats.nba.com reachable
- 827.0s  $ ingest_rosters.py build --season 2026-27
- 909.8s     fetching 30 rosters…
- 909.8s       527 players on rosters
- 909.8s       created  0 new players
- 909.8s       linked   0 to existing registry entries
- 909.8s       staged   0 for review
- 909.8s       roster   527 rows for 2026-11-27
- 910.0s  $ sync_players_supabase.py
- 923.4s     registry 7354   supabase 7354   missing 0
- 923.4s  $ positions_supabase.py pull
- 928.8s     634 admin positions pulled from Supabase
- 928.8s  $ ingest_gleague.py run --season 2026-27 --only-new
- 980.7s     2026-27 schedule: 776 games, 110 final — regular 558, showcase 1, tipoff 217
- 980.7s       2026-27: fetching 5 games (box score and play-by-play)
- 980.7s       2026-27: fetched 5, failed 0
- 980.7s       2026-27: parsed 5 games, 110 player lines, 858 shots, 1 people not yet in the registry (run: players)
- 980.7s       2026-27: 5 new G League games
- 980.7s       2026-27: exported season files and 109 player game logs
- 980.7s  $ ingest_twoway.py run --season 2026-27
-1047.7s     transactions: 1232 on the page (0 new) — rights_trade 218, returned 205, gl_waive 144, allocate 99, twoway_sign 95, assign 90, recall 85, draft 73, tryout 70, pool_claim 60, twoway_end 38, gl_trade 17, gl_terminate 13, call_up 11, deactivate 6, gl_claim 4, return_from_callup 3, deallocate 1; 994 of 1241 this season matched to a player
-1047.7s       player movement: 10149 rows (0 new) back to 2015-07-01; 9581 matched to a player by NBA id
-1047.7s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-1047.7s       active lists: 0 new games read (270 this season)
-1047.7s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 97 days
-1047.7s  $ ingest_injuries.py daily
-1051.5s     2026-11-26: no games
-1051.5s       2026-11-27: no games
-1051.5s  daily stats refresh: tracking and play types
-1051.5s  $ ingest_tracking.py build --season 2026-27
-
-===== hourly 2026-11-27 22:37:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   1.1s  stale lock (60 min old) — taking it
-   1.8s  pulling database (254 MB)
-
-===== hourly 2026-11-27 23:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   3.6s  stale lock (60 min old) — taking it
-   4.9s  pulling database (254 MB)
- 488.8s  EXCEPTION: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/boxandone.duckdb"
-===== exit 1 =====
-
-===== hourly 2026-11-28 00:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-28 01:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-28 02:42:09 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-28 03:45:42 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-28 04:43:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-28 05:42:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-before 6am — waiting for the morning
-===== exit 0 =====
-
-===== hourly 2026-11-28 06:42:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-2220.6s  pulling database (258 MB)
-
-===== hourly 2026-11-28 09:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-   0.0s  hourly 2026-27
-   2.9s  pulling database (258 MB)
- 910.1s  $ ingest_transactions.py build --season 2026-27 --force
- 961.5s     2026-27     882 transactions    962 items
- 961.5s       882 transactions, 962 items
- 961.5s       323 player references not in the registry — mostly people who
- 961.5s       were signed and waived without ever playing a game.
- 962.4s  stats.nba.com reachable
- 962.4s  $ ingest_rosters.py build --season 2026-27
-1020.2s     fetching 30 rosters…
-1020.2s       527 players on rosters
-1020.2s       created  0 new players
 1020.2s       linked   0 to existing registry entries
 1020.2s       staged   0 for review
 1020.2s       roster   527 rows for 2026-11-28
@@ -4998,3 +3619,1422 @@ before 6am — waiting for the morning
 2003.2s  pushing database (319 MB)
 2190.5s  done (ok)
 ===== exit 0 =====
+
+===== hourly 2026-12-17 07:37:02 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 08:37:04 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 09:37:01 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 10:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 11:43:13 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 12:38:34 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 13:39:34 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 14:45:35 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 15:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 16:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 17:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 18:52:40 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 19:47:17 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 18:47:22 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 19:41:11 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 20:50:44 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 21:49:13 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 22:37:01 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-17 23:52:06 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 00:37:57 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-18 01:38:57 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-18 02:38:43 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-18 03:44:44 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-18 04:47:22 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-18 05:37:01 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-18 06:37:05 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.5s  pulling database (319 MB)
+  27.9s  $ ingest_transactions.py build --season 2026-27 --force
+  45.0s     2026-27     895 transactions    970 items
+  45.0s       895 transactions, 970 items
+  45.0s       321 player references not in the registry — mostly people who
+  45.0s       were signed and waived without ever playing a game.
+  45.3s  stats.nba.com reachable
+  45.3s  $ ingest_rosters.py build --season 2026-27
+  89.1s     fetching 30 rosters…
+  89.1s       526 players on rosters
+  89.1s       created  0 new players
+  89.1s       linked   0 to existing registry entries
+  89.1s       staged   0 for review
+  89.1s       roster   526 rows for 2026-12-18
+  89.2s  $ sync_players_supabase.py
+ 103.8s     registry 39710   supabase 39710   missing 0
+ 103.8s  $ positions_supabase.py pull
+ 107.8s     634 admin positions pulled from Supabase
+ 107.8s  $ ingest_gleague.py run --season 2026-27 --only-new
+ 120.6s     2026-27 schedule: 776 games, 217 final — regular 558, showcase 1, tipoff 217
+ 120.6s       2026-27: nothing to fetch
+ 120.6s       2026-27: nothing to parse
+ 120.6s       2026-27: 0 new G League games
+ 120.6s  $ ingest_twoway.py run --season 2026-27
+ 180.9s     transactions: 1459 on the page (19 new) — rights_trade 219, returned 205, gl_waive 186, assign 163, recall 153, allocate 98, twoway_sign 96, pool_claim 90, draft 77, tryout 67, twoway_end 39, gl_terminate 18, gl_trade 18, call_up 14, deactivate 6, return_from_callup 5, gl_claim 4, deallocate 1; 1319 of 1482 this season matched to a player
+ 180.9s       player movement: 10178 rows (0 new) back to 2015-07-01; 9606 matched to a player by NBA id
+ 180.9s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+ 180.9s       active lists: 0 new games read (398 this season)
+ 180.9s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 76 days
+ 180.9s  $ ingest_injuries.py daily
+ 200.9s     2026-12-17: 1 reports read, 3/3 games, 36 rows, latest 12/17/26 11:45 PM
+ 200.9s       2026-12-18: no games
+ 200.9s       loaded 1 days, 36 rows (36 now held for them); 0 players' histories changed
+ 200.9s       1 names not matched to a player (most listed first):
+ 200.9s         Yang, Hansen                 POR  1
+ 200.9s       v2/injuries/2026-27.parquet: 3857 rows
+ 200.9s  daily stats refresh: tracking and play types
+ 200.9s  $ ingest_tracking.py build --season 2026-27
+ 337.3s     2026-27    67934 values
+ 337.3s       2026-27   tracking.parquet  499 player rows  (0 NBA ids not in the registry)
+ 337.3s  $ ingest_playtypes.py build --season 2026-27
+ 450.1s     2026-27 playtypes  354 player rows, 197 metrics, 0 without our id
+ 450.1s       2026-27 defense    495 player rows,  57 metrics, 0 without our id
+ 450.1s  $ ingest_torvik.py run
+ 481.4s     2026-27: 5152 players, 4934 matched to ours
+ 481.7s  changed — exporting
+ 481.7s  $ export_transactions.py build --season 2026-27
+ 485.7s     2026-27     893     27 KB
+ 497.6s    registry 1090 KB
+ 498.1s    manifest: 31 seasons
+  rosters/2026-27.parquet: 684 roster spells
+ 499.2s    rosters: 527 players as of 2026-12-18
+ 499.4s  pushing database (319 MB)
+ 531.4s  done (ok)
+===== exit 0 =====
+
+===== hourly 2026-12-18 07:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 08:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 09:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 10:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 11:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 12:53:04 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 13:41:42 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 14:42:41 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 15:43:42 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 16:37:05 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 17:37:05 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 18:41:18 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 19:37:03 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 20:37:13 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 21:37:02 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 22:52:09 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-18 23:41:52 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 00:49:46 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-19 01:49:38 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-19 02:47:13 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-19 03:48:39 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-19 04:48:34 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-19 05:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-19 06:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.6s  pulling database (326 MB)
+  24.5s  $ ingest_transactions.py build --season 2026-27 --force
+  42.4s     2026-27     895 transactions    970 items
+  42.4s       895 transactions, 970 items
+  42.4s       321 player references not in the registry — mostly people who
+  42.4s       were signed and waived without ever playing a game.
+  42.8s  stats.nba.com reachable
+  42.8s  $ ingest_rosters.py build --season 2026-27
+  86.0s     fetching 30 rosters…
+  86.0s       526 players on rosters
+  86.0s       created  0 new players
+  86.0s       linked   0 to existing registry entries
+  86.0s       staged   0 for review
+  86.0s       roster   526 rows for 2026-12-19
+  86.2s  $ sync_players_supabase.py
+ 100.2s     registry 39712   supabase 39712   missing 0
+ 100.2s  $ positions_supabase.py pull
+ 103.9s     634 admin positions pulled from Supabase
+ 103.9s  $ ingest_gleague.py run --season 2026-27 --only-new
+ 114.7s     2026-27 schedule: 776 games, 217 final — regular 558, showcase 1, tipoff 217
+ 114.7s       2026-27: nothing to fetch
+ 114.7s       2026-27: nothing to parse
+ 114.7s       2026-27: 0 new G League games
+ 114.7s  $ ingest_twoway.py run --season 2026-27
+ 166.1s     transactions: 1459 on the page (0 new) — rights_trade 219, returned 205, gl_waive 186, assign 163, recall 153, allocate 98, twoway_sign 96, pool_claim 90, draft 77, tryout 67, twoway_end 39, gl_terminate 18, gl_trade 18, call_up 14, deactivate 6, return_from_callup 5, gl_claim 4, deallocate 1; 1319 of 1482 this season matched to a player
+ 166.1s       player movement: 10178 rows (0 new) back to 2015-07-01; 9606 matched to a player by NBA id
+ 166.1s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+ 166.1s       active lists: 0 new games read (410 this season)
+ 166.1s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 75 days
+ 166.1s  $ ingest_injuries.py daily
+ 188.2s     2026-12-18: 1 reports read, 12/12 games, 138 rows, latest 12/18/26 11:45 PM
+ 188.2s       2026-12-19: no games
+ 188.2s       loaded 1 days, 138 rows (138 now held for them); 0 players' histories changed
+ 188.2s       2 names not matched to a player (most listed first):
+ 188.2s         Udeh Jr., Ernest             CLE  1
+ 188.2s         Cenac Jr., Christopher       BOS  1
+ 188.2s       v2/injuries/2026-27.parquet: 3995 rows
+ 188.2s  daily stats refresh: tracking and play types
+ 188.2s  $ ingest_tracking.py build --season 2026-27
+ 317.5s     2026-27    67934 values
+ 317.5s       2026-27   tracking.parquet  499 player rows  (0 NBA ids not in the registry)
+ 317.5s  $ ingest_playtypes.py build --season 2026-27
+ 430.9s     2026-27 playtypes  358 player rows, 197 metrics, 0 without our id
+ 430.9s       2026-27 defense    495 player rows,  57 metrics, 0 without our id
+ 430.9s  $ ingest_torvik.py run
+ 449.4s     2026-27: 5158 players, 4940 matched to ours
+ 449.6s  changed — exporting
+ 449.6s  $ export_transactions.py build --season 2026-27
+ 452.6s     2026-27     893     27 KB
+ 462.8s    registry 1090 KB
+ 463.1s    manifest: 31 seasons
+  rosters/2026-27.parquet: 684 roster spells
+ 464.1s    rosters: 527 players as of 2026-12-19
+ 464.3s  pushing database (326 MB)
+ 491.5s  done (ok)
+===== exit 0 =====
+
+===== hourly 2026-12-19 07:37:04 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 08:37:01 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 09:52:16 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 10:40:31 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 11:47:13 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 12:48:12 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 13:38:03 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 14:41:07 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 15:38:20 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 16:40:42 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 17:41:13 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 18:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 19:37:00 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 20:43:34 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 21:37:02 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 22:37:02 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-19 23:45:53 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 00:51:19 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-20 01:48:12 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-20 02:48:41 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-20 03:39:03 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-20 04:37:05 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-20 05:37:05 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-20 06:37:03 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+Traceback (most recent call last):
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 72, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
+    urllib_response = conn.urlopen(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
+    retries = retries.increment(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
+    raise six.reraise(type(error), error, _stacktrace)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
+    raise value
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
+    httplib_response = self._make_request(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
+    self._validate_conn(conn)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
+    conn.connect()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
+    self.sock = conn = self._new_conn()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x109a65580>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/adamspinella/boxandone/hourly.py", line 236, in <module>
+    main()
+  File "/Users/adamspinella/boxandone/hourly.py", line 153, in main
+    if not N.acquire_lock(s3, bucket, log):
+  File "/Users/adamspinella/boxandone/nightly2.py", line 226, in acquire_lock
+    s3.put_object(Bucket=bucket, Key=LOCK_KEY, Body=json.dumps(_MY_LOCK).encode())
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
+    http, parsed_response = self._make_request(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
+    raise exception
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
+    http_response = self._send(request)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
+    return self.http_session.send(request)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/db/.nightly.lock"
+===== exit 1 =====
+
+===== hourly 2026-12-20 07:38:53 PST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+3762.6s  pulling database (327 MB)
+3818.5s  $ ingest_transactions.py build --season 2026-27 --force
+3836.7s     2026-27     895 transactions    970 items
+3836.7s       895 transactions, 970 items
+3836.7s       321 player references not in the registry — mostly people who
+3836.7s       were signed and waived without ever playing a game.
+3839.0s  stats.nba.com reachable
+3839.0s  $ ingest_rosters.py build --season 2026-27
+3921.1s     fetching 30 rosters…
+3921.1s       526 players on rosters
+3921.1s       created  0 new players
+3921.1s       linked   0 to existing registry entries
+3921.1s       staged   0 for review
+3921.1s       roster   526 rows for 2026-12-20
+3921.4s  $ sync_players_supabase.py
+4006.9s     registry 39715   supabase 39715   missing 0
+4006.9s  $ positions_supabase.py pull
+4013.2s     634 admin positions pulled from Supabase
+4013.2s  $ ingest_gleague.py run --season 2026-27 --only-new
+4028.2s     2026-27 schedule: 776 games, 225 final — regular 558, showcase 1, tipoff 217
+4028.2s       2026-27: nothing to fetch
+4028.2s       2026-27: nothing to parse
+4028.2s       2026-27: 0 new G League games
+4028.2s  $ ingest_twoway.py run --season 2026-27
+4092.7s     transactions: 1479 on the page (0 new) — rights_trade 220, returned 205, gl_waive 189, assign 170, recall 153, allocate 98, twoway_sign 96, pool_claim 95, draft 77, tryout 67, twoway_end 40, gl_trade 19, gl_terminate 18, call_up 14, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1336 of 1502 this season matched to a player
+4092.7s       player movement: 10180 rows (0 new) back to 2015-07-01; 9608 matched to a player by NBA id
+4092.7s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+4092.7s       active lists: 0 new games read (414 this season)
+4092.7s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 74 days
+4092.7s  $ ingest_injuries.py daily
+4132.2s     2026-12-19: 1 reports read, 4/4 games, 57 rows, latest 12/19/26 11:45 PM
+4132.2s       2026-12-20: no games
+4132.2s       loaded 1 days, 57 rows (57 now held for them); 0 players' histories changed
+4132.2s       1 names not matched to a player (most listed first):
+4132.2s         Yang, Hansen                 POR  1
+4132.2s       v2/injuries/2026-27.parquet: 4052 rows
+4132.2s  daily stats refresh: tracking and play types
+4132.2s  $ ingest_tracking.py build --season 2026-27
+4298.5s     2026-27    68041 values
+4298.5s       2026-27   tracking.parquet  499 player rows  (0 NBA ids not in the registry)
+4298.5s  $ ingest_playtypes.py build --season 2026-27
+4476.1s     2026-27 playtypes  358 player rows, 197 metrics, 0 without our id
+4476.1s       2026-27 defense    495 player rows,  57 metrics, 0 without our id
+4476.1s  $ ingest_torvik.py run
+5289.0s     2026-27: 5182 players, 4962 matched to ours
+5289.2s  changed — exporting
+5289.2s  $ export_transactions.py build --season 2026-27
+5295.7s     2026-27     893     27 KB
+
+===== hourly 2026-12-20 10:37:05 MST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   2.3s  stale lock (57 min old) — taking it
+   4.2s  pulling database (327 MB)
+ 113.9s  $ ingest_transactions.py build --season 2026-27 --force
+ 138.0s     2026-27     895 transactions    970 items
+ 138.0s       895 transactions, 970 items
+ 138.0s       321 player references not in the registry — mostly people who
+ 138.0s       were signed and waived without ever playing a game.
+ 139.6s  stats.nba.com reachable
+ 139.6s  $ ingest_rosters.py build --season 2026-27
+ 224.0s     fetching 30 rosters…
+ 224.0s       526 players on rosters
+ 224.0s       created  0 new players
+ 224.0s       linked   0 to existing registry entries
+ 224.0s       staged   0 for review
+ 224.0s       roster   526 rows for 2026-12-20
+ 224.2s  $ sync_players_supabase.py
+ 314.6s     registry 39715   supabase 39715   missing 0
+ 314.6s  $ positions_supabase.py pull
+ 320.4s     634 admin positions pulled from Supabase
+ 320.4s  $ ingest_gleague.py run --season 2026-27 --only-new
+ 333.2s     2026-27 schedule: 776 games, 225 final — regular 558, showcase 1, tipoff 217
+ 333.2s       2026-27: nothing to fetch
+ 333.2s       2026-27: nothing to parse
+ 333.2s       2026-27: 0 new G League games
+ 333.2s  $ ingest_twoway.py run --season 2026-27
+ 390.2s     transactions: 1479 on the page (0 new) — rights_trade 220, returned 205, gl_waive 189, assign 170, recall 153, allocate 98, twoway_sign 96, pool_claim 95, draft 77, tryout 67, twoway_end 40, gl_trade 19, gl_terminate 18, call_up 14, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1336 of 1502 this season matched to a player
+ 390.2s       player movement: 10180 rows (0 new) back to 2015-07-01; 9608 matched to a player by NBA id
+ 390.2s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+ 390.2s       active lists: 0 new games read (414 this season)
+ 390.2s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 74 days
+ 390.2s  $ ingest_injuries.py daily
+ 430.0s     2026-12-19: 1 reports read, 4/4 games, 57 rows, latest 12/19/26 11:45 PM
+ 430.0s       2026-12-20: no games
+ 430.0s       loaded 1 days, 57 rows (57 now held for them); 0 players' histories changed
+ 430.0s       1 names not matched to a player (most listed first):
+ 430.0s         Yang, Hansen                 POR  1
+ 430.0s       v2/injuries/2026-27.parquet: 4052 rows
+ 430.2s  no change — nothing pushed
+===== exit 0 =====
+
+===== hourly 2026-12-20 11:37:03 MST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 12:37:02 MST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 13:42:41 MST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 14:45:08 MST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 16:37:03 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 17:45:41 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 18:38:22 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 19:51:14 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 20:38:07 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 21:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 22:37:03 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-20 23:48:54 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 00:38:52 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-21 01:37:04 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-21 02:45:30 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-21 03:49:43 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-21 04:45:46 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-21 05:47:46 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-21 06:46:50 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+8759.8s  pulling database (331 MB)
+8793.9s  $ ingest_transactions.py build --season 2026-27 --force
+8811.9s     2026-27     895 transactions    970 items
+8811.9s       895 transactions, 970 items
+8811.9s       321 player references not in the registry — mostly people who
+8811.9s       were signed and waived without ever playing a game.
+8812.4s  stats.nba.com reachable
+8812.4s  $ ingest_rosters.py build --season 2026-27
+8862.9s     fetching 30 rosters…
+8862.9s       527 players on rosters
+8862.9s       created  0 new players
+8862.9s       linked   0 to existing registry entries
+8862.9s       staged   0 for review
+8862.9s       roster   527 rows for 2026-12-21
+8863.1s  $ sync_players_supabase.py
+8876.8s     registry 39717   supabase 39717   missing 0
+8876.8s  $ positions_supabase.py pull
+8888.7s     634 admin positions pulled from Supabase
+8888.7s  $ ingest_gleague.py run --season 2026-27 --only-new
+8909.7s     2026-27 schedule: 776 games, 233 final — regular 558, showcase 1, tipoff 217
+8909.7s       2026-27: nothing to fetch
+8909.7s       2026-27: nothing to parse
+8909.7s       2026-27: 0 new G League games
+8909.7s  $ ingest_twoway.py run --season 2026-27
+8995.7s     transactions: 1498 on the page (5 new) — rights_trade 227, returned 209, gl_waive 189, assign 172, recall 154, allocate 102, pool_claim 97, twoway_sign 96, draft 73, tryout 70, twoway_end 40, gl_trade 20, gl_terminate 17, call_up 14, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1340 of 1507 this season matched to a player
+8995.7s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+8995.7s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+8995.7s       active lists: 0 new games read (424 this season)
+8995.7s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 73 days
+8995.7s  $ ingest_injuries.py daily
+9024.7s     2026-12-20: 1 reports read, 10/10 games, 118 rows, latest 12/20/26 11:45 PM
+9024.7s       2026-12-21: no games
+9024.7s       loaded 1 days, 118 rows (118 now held for them); 0 players' histories changed
+9024.7s       2 names not matched to a player (most listed first):
+9024.7s         Udeh Jr., Ernest             CLE  1
+9024.7s         Cenac Jr., Christopher       BOS  1
+9024.7s       v2/injuries/2026-27.parquet: 4170 rows
+9024.7s  daily stats refresh: tracking and play types
+9024.7s  $ ingest_tracking.py build --season 2026-27
+9199.3s     2026-27    68180 values
+9199.3s       2026-27   tracking.parquet  500 player rows  (0 NBA ids not in the registry)
+9199.3s  $ ingest_playtypes.py build --season 2026-27
+9309.1s     2026-27 playtypes  358 player rows, 197 metrics, 0 without our id
+9309.1s       2026-27 defense    496 player rows,  57 metrics, 0 without our id
+9309.1s  $ ingest_torvik.py run
+9333.6s     2026-27: 5189 players, 4967 matched to ours
+9333.8s  changed — exporting
+9333.8s  $ export_transactions.py build --season 2026-27
+9338.0s     2026-27     893     27 KB
+9352.0s    registry 1089 KB
+9352.6s    manifest: 31 seasons
+  rosters/2026-27.parquet: 684 roster spells
+9353.8s    rosters: 527 players as of 2026-12-21
+9354.2s  pushing database (331 MB)
+9400.3s  done (ok)
+===== exit 0 =====
+
+===== hourly 2026-12-21 09:37:00 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 10:46:24 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 11:51:36 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 12:37:02 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 13:50:11 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 14:46:26 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 15:42:55 CST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 17:38:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 18:53:50 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 19:37:45 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 20:38:46 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 21:37:33 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 22:40:46 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-21 23:40:59 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 00:41:58 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-22 01:42:58 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-22 02:41:50 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-22 03:47:52 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-22 04:51:45 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-22 05:50:44 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-22 06:48:24 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.9s  pulling database (334 MB)
+7887.0s  $ ingest_transactions.py build --season 2026-27 --force
+7905.0s     2026-27     898 transactions    973 items
+7905.0s       898 transactions, 973 items
+7905.0s       322 player references not in the registry — mostly people who
+7905.0s       were signed and waived without ever playing a game.
+7905.3s  stats.nba.com reachable
+7905.3s  $ ingest_rosters.py build --season 2026-27
+7950.0s     fetching 30 rosters…
+7950.0s       527 players on rosters
+7950.0s       created  0 new players
+7950.0s       linked   0 to existing registry entries
+7950.0s       staged   0 for review
+7950.0s       roster   527 rows for 2026-12-22
+7950.1s  $ ingest_rosters_bbref.py build
+8143.5s     fetching 30 rosters from Basketball Reference…
+8143.5s       530 players on 30 rosters
+8143.5s       already 527, link 1, unmatched 2
+8143.5s         unmatched Ugonna Onyenso             DET 2003-09-25
+8143.5s         unmatched Quadir Copeland            HOU 2003-09-04
+8143.5s         link   Tyreke Key                 TOR 1998-10-29
+8143.5s       roster   528 rows for 2026-12-22 (88 two-way)
+8143.5s  $ sync_players_supabase.py
+8155.3s     registry 39717   supabase 39717   missing 0
+8155.3s  $ positions_supabase.py pull
+8159.8s     634 admin positions pulled from Supabase
+8159.8s  $ ingest_gleague.py run --season 2026-27 --only-new
+8172.2s     2026-27 schedule: 776 games, 241 final — regular 558, showcase 1, tipoff 217
+8172.2s       2026-27: nothing to fetch
+8172.2s       2026-27: nothing to parse
+8172.2s       2026-27: 0 new G League games
+8172.2s  $ ingest_twoway.py run --season 2026-27
+15352.5s     transactions: 1491 on the page (7 new) — rights_trade 220, returned 205, gl_waive 191, assign 171, recall 155, pool_claim 99, allocate 98, twoway_sign 97, draft 77, tryout 67, twoway_end 40, gl_trade 19, gl_terminate 18, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1347 of 1514 this season matched to a player
+15352.5s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+15352.5s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+15352.5s       active lists: 0 new games read (434 this season)
+15352.5s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 72 days
+15352.5s  $ ingest_injuries.py daily
+15384.9s     2026-12-21: 1 reports read, 10/10 games, 111 rows, latest 12/21/26 11:45 PM
+15384.9s       2026-12-22: no games
+15384.9s       loaded 1 days, 111 rows (111 now held for them); 0 players' histories changed
+15384.9s       1 names not matched to a player (most listed first):
+15384.9s         Udeh Jr., Ernest             CLE  1
+15384.9s       v2/injuries/2026-27.parquet: 4281 rows
+15384.9s  daily stats refresh: tracking and play types
+15384.9s  $ ingest_tracking.py build --season 2026-27
+16801.1s     2026-27    68408 values
+16801.1s       2026-27   tracking.parquet  501 player rows  (0 NBA ids not in the registry)
+16801.1s  $ ingest_playtypes.py build --season 2026-27
+25135.0s     2026-27 Playoffs dfd_all: Failed to perform, curl: (28) Operation timed out after 955444 millise
+25135.0s           2026-27 Playoffs dfd_all: Failed to perform, curl: (28) Operation timed out after 358366 millise
+25135.0s       2026-27 playtypes  359 player rows, 197 metrics, 0 without our id
+25135.0s       2026-27 defense    498 player rows,  57 metrics, 0 without our id
+25135.0s  $ ingest_torvik.py run
+25377.1s     2026-27: 5191 players, 4968 matched to ours
+25377.4s  changed — exporting
+25377.4s  $ export_transactions.py build --season 2026-27
+25381.8s     2026-27     896     27 KB
+stopped after 20 minutes (laptop asleep, or a call that never answered)
+
+===== hourly 2026-12-22 14:49:45 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   2.3s  pulling database (334 MB)
+  88.6s  $ ingest_transactions.py build --season 2026-27 --force
+ 107.1s     2026-27     898 transactions    973 items
+ 107.1s       898 transactions, 973 items
+ 107.1s       319 player references not in the registry — mostly people who
+ 107.1s       were signed and waived without ever playing a game.
+ 107.8s  stats.nba.com reachable
+ 107.8s  $ ingest_rosters.py build --season 2026-27
+ 157.2s     fetching 30 rosters…
+ 157.2s       527 players on rosters
+ 157.2s       created  0 new players
+ 157.2s       linked   0 to existing registry entries
+ 157.2s       staged   0 for review
+ 157.2s       roster   527 rows for 2026-12-22
+ 157.5s  $ sync_players_supabase.py
+ 172.5s     registry 39717   supabase 39717   missing 0
+ 172.5s  $ positions_supabase.py pull
+ 178.4s     634 admin positions pulled from Supabase
+ 178.4s  $ ingest_gleague.py run --season 2026-27 --only-new
+ 205.1s     2026-27 schedule: 776 games, 243 final — regular 558, showcase 1, tipoff 217
+ 205.1s       2026-27: fetching 2 games (box score and play-by-play)
+ 205.1s       2026-27: fetched 2, failed 0
+ 205.1s       2026-27: parsed 2 games, 39 player lines, 369 shots, 1 people not yet in the registry (run: players)
+ 205.1s       2026-27: 2 new G League games
+ 205.1s       2026-27: exported season files and 38 player game logs
+ 205.1s  $ ingest_twoway.py run --season 2026-27
+ 263.6s     transactions: 1491 on the page (0 new) — rights_trade 220, returned 205, gl_waive 191, assign 171, recall 155, pool_claim 99, allocate 98, twoway_sign 97, draft 77, tryout 67, twoway_end 40, gl_trade 19, gl_terminate 18, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1347 of 1514 this season matched to a player
+ 263.6s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+ 263.6s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+ 263.6s       active lists: 0 new games read (434 this season)
+ 263.6s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 72 days
+ 263.6s  $ ingest_injuries.py daily
+ 290.5s     2026-12-21: 1 reports read, 10/10 games, 111 rows, latest 12/21/26 11:45 PM
+ 290.5s       2026-12-22: no games
+ 290.5s       loaded 1 days, 111 rows (111 now held for them); 0 players' histories changed
+ 290.5s       1 names not matched to a player (most listed first):
+ 290.5s         Udeh Jr., Ernest             CLE  1
+ 290.5s       v2/injuries/2026-27.parquet: 4281 rows
+ 290.8s  changed — exporting
+ 290.8s  $ export_transactions.py build --season 2026-27
+ 295.6s     2026-27     896     27 KB
+ 310.5s    registry 1088 KB
+ 311.5s    manifest: 31 seasons
+  rosters/2026-27.parquet: 686 roster spells
+ 313.0s    rosters: 528 players as of 2026-12-22
+ 313.4s  pushing database (334 MB)
+ 440.4s  done (ok)
+===== exit 0 =====
+
+===== hourly 2026-12-22 15:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 16:43:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 17:52:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 18:40:59 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 19:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 20:37:29 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 21:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 22:37:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-22 23:41:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 00:41:20 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-23 01:44:17 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-23 02:37:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-23 03:43:49 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-23 04:48:45 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-23 05:49:23 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-23 06:50:17 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.8s  pulling database (331 MB)
+3045.7s  $ ingest_transactions.py build --season 2026-27 --force
+3066.6s     2026-27     898 transactions    973 items
+3066.6s       898 transactions, 973 items
+3066.6s       319 player references not in the registry — mostly people who
+3066.6s       were signed and waived without ever playing a game.
+3067.0s  stats.nba.com reachable
+3067.0s  $ ingest_rosters.py build --season 2026-27
+3111.5s     fetching 30 rosters…
+3111.5s       527 players on rosters
+3111.5s       created  0 new players
+3111.5s       linked   0 to existing registry entries
+3111.5s       staged   0 for review
+3111.5s       roster   527 rows for 2026-12-23
+3111.7s  $ sync_players_supabase.py
+3123.9s     registry 39725   supabase 39725   missing 0
+3123.9s  $ positions_supabase.py pull
+3328.0s     634 admin positions pulled from Supabase
+3328.0s  $ ingest_gleague.py run --season 2026-27 --only-new
+3343.2s     2026-27 schedule: 776 games, 249 final — regular 558, showcase 1, tipoff 217
+3343.2s       2026-27: nothing to fetch
+3343.2s       2026-27: nothing to parse
+3343.2s       2026-27: 0 new G League games
+3343.2s  $ ingest_twoway.py run --season 2026-27
+3400.0s     transactions: 1510 on the page (5 new) — rights_trade 227, returned 209, gl_waive 191, assign 172, recall 159, allocate 102, pool_claim 99, twoway_sign 97, draft 73, tryout 70, twoway_end 40, gl_trade 20, gl_terminate 17, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1352 of 1519 this season matched to a player
+3400.0s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+3400.0s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+3400.0s       active lists: 0 new games read (437 this season)
+3400.0s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 71 days
+3400.0s  $ ingest_injuries.py daily
+3422.9s     2026-12-22: 1 reports read, 3/3 games, 41 rows, latest 12/22/26 11:45 PM
+3422.9s       2026-12-23: no games
+3422.9s       loaded 1 days, 41 rows (41 now held for them); 0 players' histories changed
+3422.9s       v2/injuries/2026-27.parquet: 4322 rows
+3422.9s  daily stats refresh: tracking and play types
+3422.9s  $ ingest_tracking.py build --season 2026-27
+3558.8s     2026-27    68408 values
+3558.8s       2026-27   tracking.parquet  501 player rows  (0 NBA ids not in the registry)
+3558.8s  $ ingest_playtypes.py build --season 2026-27
+3669.1s     2026-27 playtypes  359 player rows, 197 metrics, 0 without our id
+3669.1s       2026-27 defense    498 player rows,  57 metrics, 0 without our id
+3669.1s  $ ingest_torvik.py run
+3695.5s     2026-27: 5213 players, 4990 matched to ours
+3695.7s  changed — exporting
+3695.7s  $ export_transactions.py build --season 2026-27
+3700.1s     2026-27     896     27 KB
+3713.4s    registry 1090 KB
+3714.2s    manifest: 31 seasons
+  rosters/2026-27.parquet: 686 roster spells
+3715.5s    rosters: 528 players as of 2026-12-23
+3716.0s  pushing database (331 MB)
+
+===== hourly 2026-12-23 08:41:50 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+2113.0s  stale lock (147 min old) — taking it
+2113.6s  pulling database (331 MB)
+2134.1s  $ ingest_transactions.py build --season 2026-27 --force
+4804.5s     2026-27     898 transactions    973 items
+4804.5s       898 transactions, 973 items
+4804.5s       319 player references not in the registry — mostly people who
+4804.5s       were signed and waived without ever playing a game.
+4804.9s  stats.nba.com reachable
+4804.9s  $ ingest_rosters.py build --season 2026-27
+4926.8s     fetching 30 rosters…
+4926.8s       527 players on rosters
+4926.8s       created  0 new players
+4926.8s       linked   0 to existing registry entries
+4926.8s       staged   0 for review
+4926.8s       roster   527 rows for 2026-12-23
+4927.1s  $ sync_players_supabase.py
+7099.6s     Traceback (most recent call last):
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1346, in do_open
+7099.6s         h.request(req.get_method(), req.selector, req.data, headers,
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1257, in request
+7099.6s         self._send_request(method, url, body, headers, encode_chunked)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1303, in _send_request
+7099.6s         self.endheaders(body, encode_chunked=encode_chunked)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1252, in endheaders
+7099.6s         self._send_output(message_body, encode_chunked=encode_chunked)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1012, in _send_output
+7099.6s         self.send(msg)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 952, in send
+7099.6s         self.connect()
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1426, in connect
+7099.6s         self.sock = self._context.wrap_socket(self.sock,
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 500, in wrap_socket
+7099.6s         return self.sslsocket_class._create(
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1040, in _create
+7099.6s         self.do_handshake()
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py", line 1309, in do_handshake
+7099.6s         self._sslobj.do_handshake()
+7099.6s     TimeoutError: [Errno 60] Operation timed out
+7099.6s     During handling of the above exception, another exception occurred:
+7099.6s     Traceback (most recent call last):
+7099.6s       File "/Users/adamspinella/boxandone/sync_players_supabase.py", line 112, in <module>
+7099.6s         main()
+7099.6s       File "/Users/adamspinella/boxandone/sync_players_supabase.py", line 88, in main
+7099.6s         have = supabase_ids(env, token)
+7099.6s       File "/Users/adamspinella/boxandone/sync_players_supabase.py", line 64, in supabase_ids
+7099.6s         code, rows = call(env, token, "players?select=player_id&order=player_id"
+7099.6s       File "/Users/adamspinella/boxandone/sync_players_supabase.py", line 54, in call
+7099.6s         with urllib.request.urlopen(req, timeout=120) as r:
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+7099.6s         return opener.open(url, data, timeout)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+7099.6s         response = self._open(req, data)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+7099.6s         result = self._call_chain(self.handle_open, protocol, protocol +
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+7099.6s         result = func(*args)
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+7099.6s         return self.do_open(http.client.HTTPSConnection, req,
+7099.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1349, in do_open
+7099.6s         raise URLError(err)
+7099.6s     urllib.error.URLError: <urlopen error [Errno 60] Operation timed out>
+7099.6s     exit 1
+7099.6s  $ positions_supabase.py pull
+7264.6s     Traceback (most recent call last):
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1346, in do_open
+7264.6s         h.request(req.get_method(), req.selector, req.data, headers,
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1257, in request
+7264.6s         self._send_request(method, url, body, headers, encode_chunked)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1303, in _send_request
+7264.6s         self.endheaders(body, encode_chunked=encode_chunked)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1252, in endheaders
+7264.6s         self._send_output(message_body, encode_chunked=encode_chunked)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1012, in _send_output
+7264.6s         self.send(msg)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 952, in send
+7264.6s         self.connect()
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 1419, in connect
+7264.6s         super().connect()
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/client.py", line 923, in connect
+7264.6s         self.sock = self._create_connection(
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 822, in create_connection
+7264.6s         for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+7264.6s         for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+7264.6s     socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+7264.6s     During handling of the above exception, another exception occurred:
+7264.6s     Traceback (most recent call last):
+7264.6s       File "/Users/adamspinella/boxandone/positions_supabase.py", line 233, in <module>
+7264.6s         {"check": cmd_check, "seed": cmd_seed, "pull": cmd_pull}.get(
+7264.6s       File "/Users/adamspinella/boxandone/positions_supabase.py", line 151, in cmd_pull
+7264.6s         for r in fetch_all(env):                 # newest first within each player
+7264.6s       File "/Users/adamspinella/boxandone/positions_supabase.py", line 97, in fetch_all
+7264.6s         code, page = SP.call(env, None, "player_positions?select=player_id,position,effective_from,"
+7264.6s       File "/Users/adamspinella/boxandone/sync_players_supabase.py", line 54, in call
+7264.6s         with urllib.request.urlopen(req, timeout=120) as r:
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+7264.6s         return opener.open(url, data, timeout)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+7264.6s         response = self._open(req, data)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+7264.6s         result = self._call_chain(self.handle_open, protocol, protocol +
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+7264.6s         result = func(*args)
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1389, in https_open
+7264.6s         return self.do_open(http.client.HTTPSConnection, req,
+7264.6s       File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1349, in do_open
+7264.6s         raise URLError(err)
+7264.6s     urllib.error.URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+7264.6s     exit 1
+7264.6s  $ ingest_gleague.py run --season 2026-27 --only-new
+7279.3s     2026-27 schedule: 776 games, 249 final — regular 558, showcase 1, tipoff 217
+7279.3s       2026-27: nothing to fetch
+7279.3s       2026-27: nothing to parse
+7279.3s       2026-27: 0 new G League games
+7279.3s  $ ingest_twoway.py run --season 2026-27
+8620.6s     transactions: 1510 on the page (5 new) — rights_trade 227, returned 209, gl_waive 191, assign 172, recall 159, allocate 102, pool_claim 99, twoway_sign 97, draft 73, tryout 70, twoway_end 40, gl_trade 20, gl_terminate 17, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1352 of 1519 this season matched to a player
+8620.6s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+8620.6s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+8620.6s       active lists: 0 new games read (437 this season)
+8620.6s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 71 days
+8620.6s  $ ingest_injuries.py daily
+11736.7s     2026-12-22: 1 reports read, 3/3 games, 41 rows, latest 12/22/26 11:45 PM
+11736.7s       2026-12-23: no games
+11736.7s       loaded 1 days, 41 rows (41 now held for them); 0 players' histories changed
+11736.7s       v2/injuries/2026-27.parquet: 4322 rows
+11737.0s  changed — exporting
+11737.0s  $ export_transactions.py build --season 2026-27
+12258.0s     2026-27     896     27 KB
+12271.3s    registry 1089 KB
+12272.1s    manifest: 31 seasons
+  rosters/2026-27.parquet: 686 roster spells
+12273.3s    rosters: 528 players as of 2026-12-23
+14300.2s  EXCEPTION: lost the database lock while paused (laptop asleep?) — another run took over and has the newer database; not pushing
+===== exit 1 =====
+
+===== hourly 2026-12-23 13:39:20 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+4946.6s  pulling database (331 MB)
+5007.2s  $ ingest_transactions.py build --season 2026-27 --force
+5026.1s     2026-27     898 transactions    973 items
+5026.1s       898 transactions, 973 items
+5026.1s       319 player references not in the registry — mostly people who
+5026.1s       were signed and waived without ever playing a game.
+5026.6s  stats.nba.com reachable
+5026.6s  $ ingest_rosters.py build --season 2026-27
+5074.0s     fetching 30 rosters…
+5074.0s       527 players on rosters
+5074.0s       created  0 new players
+5074.0s       linked   0 to existing registry entries
+5074.0s       staged   0 for review
+5074.0s       roster   527 rows for 2026-12-23
+5074.2s  $ sync_players_supabase.py
+5088.2s     registry 39725   supabase 39725   missing 0
+5088.2s  $ positions_supabase.py pull
+5092.9s     634 admin positions pulled from Supabase
+5092.9s  $ ingest_gleague.py run --season 2026-27 --only-new
+5104.6s     2026-27 schedule: 776 games, 249 final — regular 558, showcase 1, tipoff 217
+5104.6s       2026-27: nothing to fetch
+5104.6s       2026-27: nothing to parse
+5104.6s       2026-27: 0 new G League games
+5104.6s  $ ingest_twoway.py run --season 2026-27
+5162.0s     transactions: 1510 on the page (0 new) — rights_trade 227, returned 209, gl_waive 191, assign 172, recall 159, allocate 102, pool_claim 99, twoway_sign 97, draft 73, tryout 70, twoway_end 40, gl_trade 20, gl_terminate 17, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1352 of 1519 this season matched to a player
+5162.0s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+5162.0s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+5162.0s       active lists: 0 new games read (437 this season)
+5162.0s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 71 days
+5162.0s  $ ingest_injuries.py daily
+5183.7s     2026-12-22: 1 reports read, 3/3 games, 41 rows, latest 12/22/26 11:45 PM
+5183.7s       2026-12-23: no games
+5183.7s       loaded 1 days, 41 rows (41 now held for them); 0 players' histories changed
+5183.7s       v2/injuries/2026-27.parquet: 4322 rows
+5183.9s  no change — nothing pushed
+===== exit 0 =====
+
+===== hourly 2026-12-23 15:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 16:43:55 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 17:48:39 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 18:39:23 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 19:50:10 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 20:53:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 21:49:57 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 22:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-23 23:53:35 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 00:37:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-24 01:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-24 02:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-24 03:44:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-24 04:44:09 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-24 05:49:46 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-24 06:39:43 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.9s  pulling database (339 MB)
+  43.5s  $ ingest_transactions.py build --season 2026-27 --force
+1103.3s     2026-27     898 transactions    973 items
+1103.3s       898 transactions, 973 items
+1103.3s       319 player references not in the registry — mostly people who
+1103.3s       were signed and waived without ever playing a game.
+1103.8s  stats.nba.com reachable
+1103.8s  $ ingest_rosters.py build --season 2026-27
+2094.2s     fetching 30 rosters…
+2094.2s       527 players on rosters
+2094.2s       created  0 new players
+2094.2s       linked   0 to existing registry entries
+2094.2s       staged   0 for review
+2094.2s       roster   527 rows for 2026-12-24
+2094.5s  $ sync_players_supabase.py
+2112.9s     registry 39725   supabase 39725   missing 0
+2112.9s  $ positions_supabase.py pull
+2116.9s     634 admin positions pulled from Supabase
+2116.9s  $ ingest_gleague.py run --season 2026-27 --only-new
+2125.5s     2026-27 schedule: 776 games, 249 final — regular 558, showcase 1, tipoff 217
+2125.5s       2026-27: nothing to fetch
+2125.5s       2026-27: nothing to parse
+2125.5s       2026-27: 0 new G League games
+2125.5s  $ ingest_twoway.py run --season 2026-27
+3365.5s     transactions: 1502 on the page (6 new) — rights_trade 220, returned 205, gl_waive 192, assign 171, recall 164, pool_claim 100, allocate 98, twoway_sign 97, draft 77, tryout 67, twoway_end 40, gl_trade 19, gl_terminate 18, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1357 of 1525 this season matched to a player
+3365.5s       player movement: 10181 rows (0 new) back to 2015-07-01; 9609 matched to a player by NBA id
+3365.5s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+3365.5s       active lists: 0 new games read (452 this season)
+3365.5s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 70 days
+3365.5s  $ ingest_injuries.py daily
+3710.9s     2026-12-23: 1 reports read, 15/15 games, 157 rows, latest 12/23/26 11:45 PM
+3710.9s       2026-12-24: no games
+3710.9s       loaded 1 days, 157 rows (157 now held for them); 0 players' histories changed
+3710.9s       2 names not matched to a player (most listed first):
+3710.9s         Udeh Jr., Ernest             CLE  1
+3710.9s         Cenac Jr., Christopher       BOS  1
+3710.9s       v2/injuries/2026-27.parquet: 4479 rows
+3710.9s  daily stats refresh: tracking and play types
+3710.9s  $ ingest_tracking.py build --season 2026-27
+3860.3s     2026-27    68452 values
+3860.3s       2026-27   tracking.parquet  504 player rows  (0 NBA ids not in the registry)
+3860.3s  $ ingest_playtypes.py build --season 2026-27
+3975.4s     2026-27 playtypes  359 player rows, 197 metrics, 0 without our id
+3975.4s       2026-27 defense    500 player rows,  57 metrics, 0 without our id
+3975.4s  $ ingest_torvik.py run
+4001.9s     2026-27: 5213 players, 4990 matched to ours
+4002.1s  changed — exporting
+4002.1s  $ export_transactions.py build --season 2026-27
+4006.9s     2026-27     896     27 KB
+4019.9s    registry 1090 KB
+4020.7s    manifest: 31 seasons
+  rosters/2026-27.parquet: 686 roster spells
+4022.4s    rosters: 528 players as of 2026-12-24
+4047.0s  pushing database (339 MB)
+4132.9s  done (ok)
+===== exit 0 =====
+
+===== hourly 2026-12-24 08:44:33 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 09:48:06 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 10:39:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 11:39:17 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 12:37:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 13:40:44 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 14:40:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 15:45:29 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 16:38:59 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 17:44:08 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 18:38:57 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 19:37:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 20:50:30 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 21:44:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 22:43:36 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-24 23:38:30 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-25 00:37:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-25 01:41:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-25 02:41:28 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-25 03:49:21 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-25 04:52:57 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-25 05:42:55 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+before 6am — waiting for the morning
+===== exit 0 =====
+
+===== hourly 2026-12-25 06:37:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+   0.0s  hourly 2026-27
+   0.8s  pulling database (339 MB)
+  52.3s  $ ingest_transactions.py build --season 2026-27 --force
+  71.9s     2026-27     898 transactions    973 items
+  71.9s       898 transactions, 973 items
+  71.9s       319 player references not in the registry — mostly people who
+  71.9s       were signed and waived without ever playing a game.
+  72.3s  stats.nba.com reachable
+  72.3s  $ ingest_rosters.py build --season 2026-27
+ 117.7s     fetching 30 rosters…
+ 117.7s       526 players on rosters
+ 117.7s       created  0 new players
+ 117.7s       linked   0 to existing registry entries
+ 117.7s       staged   0 for review
+ 117.7s       roster   526 rows for 2026-12-25
+ 117.9s  $ sync_players_supabase.py
+ 128.4s     registry 39725   supabase 39725   missing 0
+ 128.4s  $ positions_supabase.py pull
+ 133.2s     634 admin positions pulled from Supabase
+ 133.2s  $ ingest_gleague.py run --season 2026-27 --only-new
+ 144.0s     2026-27 schedule: 776 games, 249 final — regular 558, showcase 1, tipoff 217
+ 144.0s       2026-27: nothing to fetch
+ 144.0s       2026-27: nothing to parse
+ 144.0s       2026-27: 0 new G League games
+ 144.0s  $ ingest_twoway.py run --season 2026-27
+ 195.3s     transactions: 1520 on the page (4 new) — rights_trade 227, returned 209, gl_waive 192, assign 172, recall 168, allocate 102, pool_claim 99, twoway_sign 97, draft 73, tryout 70, twoway_end 40, gl_trade 20, gl_terminate 17, call_up 16, gl_claim 6, deactivate 6, return_from_callup 5, deallocate 1; 1360 of 1529 this season matched to a player
+ 195.3s       player movement: 10182 rows (0 new) back to 2015-07-01; 9610 matched to a player by NBA id
+ 195.3s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
+ 195.3s       active lists: 0 new games read (452 this season)
+ 195.3s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 69 days
+ 195.3s  $ ingest_injuries.py daily
+ 196.8s     2026-12-24: no games
+ 196.8s       2026-12-25: no games
+ 196.8s  daily stats refresh: tracking and play types
+ 196.8s  $ ingest_tracking.py build --season 2026-27
+ 318.2s     2026-27    68874 values
+ 318.2s       2026-27   tracking.parquet  504 player rows  (0 NBA ids not in the registry)
+ 318.2s  $ ingest_playtypes.py build --season 2026-27
