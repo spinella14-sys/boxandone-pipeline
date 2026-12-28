@@ -411,50 +411,28 @@ def bref_teams(season, refresh=False):
 # ---------------------------------------------------------------- RealGM picks
 
 def parse_picks(html):
-    """One table per team (in page order): year | incoming | outgoing."""
+    """RealGM: an <h2> per team, then a table — Year | Incoming | Outgoing — where each pick is a
+    <p><strong>short label</strong><br>full terms [trades]</p>."""
     out = []
-    t_order = []
-    for m in re.finditer(r'<h2[^>]*>(.*?)</h2>|<table', html, re.S):
-        if m.group(1) is not None:
-            name = re.sub(r"<[^>]+>|\s+", " ", m.group(1)).strip()
-            t_order.append(("h", name))
-        else:
-            t_order.append(("t", None))
-    heads = []
-    last = None
-    for k, v in t_order:
-        if k == "h":
-            last = v
-        else:
-            heads.append(last)
-    for i, tb in enumerate(tables(html)):
-        team_name = heads[i] if i < len(heads) else None
-        abbr = None
-        for k, v in REALGM_TEAMS.items():
-            if team_name and team_name.startswith(k):
-                abbr = v
-        year = None
-        for r in tb["rows"][1:]:
-            cells = [c["t"] for c in r]
-            if len(cells) == 1 or (cells and re.match(r"^\d{4}$", cells[0]) and len([c for c in cells if c]) == 1):
-                year = int(cells[0]) if re.match(r"^\d{4}$", cells[0]) else year
+    parts = re.split(r"<h2[^>]*>(.*?)</h2>", html or "", flags=re.S)
+    for k in range(1, len(parts) - 1, 2):
+        team_name = re.sub(r"<[^>]+>|\s+", " ", parts[k]).replace("Future Traded Pick Details", "").strip()
+        abbr = next((v for n, v in sorted(REALGM_TEAMS.items(), key=lambda x: -len(x[0])) if team_name.startswith(n)), None)
+        body = parts[k + 1].split("</table>")[0]
+        for row in re.findall(r"<tr>(.*?)</tr>", body, re.S):
+            tds = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            if len(tds) < 3:
                 continue
-            if cells and re.match(r"^\d{4}$", cells[0]):
-                year = int(cells[0])
-                cells = cells[1:]
-            if len(cells) < 2:
+            ym = re.search(r"(\d{4})", re.sub(r"<[^>]+>", "", tds[0]))
+            if not ym:
                 continue
-            for side, txt in (("in", cells[0]), ("out", cells[1] if len(cells) > 1 else "")):
-                if not txt:
-                    continue
-                for piece in re.split(r"(?=\b\d{4} (?:first|second) round draft pick)", txt):
-                    piece = piece.strip()
-                    if not piece:
-                        continue
-                    head = re.match(r"(\d{4}) (first|second) round draft pick (from|to) ([^\n]+?)(?: \| |$)", piece)
-                    out.append({"team": abbr, "team_name": team_name, "year": year, "direction": side,
-                                "round": 1 if "first round" in piece[:40] else 2 if "second round" in piece[:40] else None,
-                                "summary": piece.split(" | ")[0][:200], "detail": piece})
+            for side, cell in (("in", tds[1]), ("out", tds[2])):
+                for strong, rest in re.findall(r"<strong>(.*?)</strong>(.*?)(?=<strong>|$)", cell, re.S):
+                    summary = htmllib.unescape(re.sub(r"<[^>]+>|\s+", " ", strong)).strip()
+                    detail = htmllib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", rest))).strip()
+                    rd = 1 if " first round" in summary else 2 if " second round" in summary else None
+                    out.append({"team": abbr, "team_name": team_name, "year": int(ym.group(1)), "direction": side,
+                                "round": rd, "summary": summary, "detail": detail})
     return out
 
 
@@ -518,8 +496,12 @@ def prior(season):
     return "%d-%s" % (y, str(y + 1)[2:])
 
 
+# legal names a source uses for players the registry knows by another
+ALIASES = {"jeenathanwilliams": "natewilliams", "ishmailwainright": "ishwainright", "nahshonhyland": "boneshyland"}
+
+
 def resolve(names, played, name, team, seasons, by_surname=None):
-    cands = names.get(fold(name), set())
+    cands = names.get(fold(name), set()) or names.get(ALIASES.get(fold(name), ""), set())
     if len(cands) == 1:
         return next(iter(cands)), "name"
     near = set(seasons) | {prior(s) for s in seasons}
@@ -719,7 +701,14 @@ def cmd_build(a):
             paths[k] = p
         up = os.path.join(tmp, "unmatched.parquet")
         write(con, um, up)
-        if a.no_upload:
+        if a.out:
+            import shutil
+            os.makedirs(a.out, exist_ok=True)
+            for p in list(paths.values()) + [up]:
+                if os.path.exists(p):
+                    shutil.copy(p, os.path.join(a.out, os.path.basename(p)))
+            print("  wrote %s" % a.out)
+        if a.no_upload or a.out:
             for u in um[:25]:
                 print("    unmatched: %-28s %s %s (%s)" % (u["name"], u["teams"], u["seasons"][:30], u["why"]))
             return
@@ -741,6 +730,7 @@ def main():
     ap.add_argument("--refresh-players", action="store_true", help="fetch every player page again")
     ap.add_argument("--teams-only", action="store_true")
     ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--out", help="build: write the parquet files to this folder instead of uploading")
     a = ap.parse_args()
     if a.cmd == "fetch":
         if not a.seasons:
