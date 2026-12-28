@@ -51,7 +51,14 @@ MARGIN = 5
 
 
 def build(con, season, path):
-    con.execute("CREATE OR REPLACE TEMP TABLE st AS SELECT *, row_number() OVER () AS rn FROM read_parquet(?)", [path])
+    # start_s / end_s may run from the start of the period or of the game: measured
+    # from the period's first stint, they're seconds into the period either way
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE st AS
+        SELECT * REPLACE (start_s - p0 AS start_s, end_s - p0 AS end_s)
+        FROM (SELECT *, row_number() OVER () AS rn,
+                     MIN(start_s) OVER (PARTITION BY game_id, period) AS p0
+              FROM read_parquet(?))""", [path])
     # the margin (home minus away) when each stint began
     con.execute("""
         CREATE OR REPLACE TEMP TABLE g AS
@@ -128,7 +135,13 @@ def build(con, season, path):
         GROUP BY i.player_id, p.stype, p.team, t.team_c_sec, t.team_sec, t.team_c_games, t.team_c_w, t.team_c_l""",
                        [season]).fetchall()
     names = [d[0] for d in con.description]
-    return [dict(zip(names, r)) for r in rows]
+    out = [dict(zip(names, r)) for r in rows]
+    if out and not any((r["c_min"] or 0) > 0 for r in out):
+        # nothing counted: show how the clock looks, so the cause is visible
+        for r in con.execute("""SELECT period, COUNT(*), MIN(start_s), MAX(end_s),
+                                       COUNT(*) FILTER (WHERE abs(m0) <= 5) FROM g GROUP BY 1 ORDER BY 1""").fetchall():
+            print("    period %s: %d stints, clock %.0f to %.0f, %d within five at the start" % r)
+    return out
 
 
 def main():
@@ -166,8 +179,11 @@ def main():
         BO.write(con, rows, out)
         reg = [r for r in rows if r["season_type"] == "regular"]
         top = sorted(reg, key=lambda r: -(r["c_min"] or 0))[:1]
-        print("  %s: %d player-teams; most regular-season clutch minutes %s" % (
-            season, len(rows), ("%.0f (%s)" % (top[0]["c_min"], top[0]["player_id"])) if top else "-"))
+        teams = {r["team_abbr"]: (r["team_c_min"] or 0, r["team_c_games"] or 0) for r in reg}
+        avg = lambda i: sum(v[i] for v in teams.values()) / max(len(teams), 1)
+        print("  %s: %d player-teams; a team averages %.0f clutch minutes in %.0f clutch games; most %s" % (
+            season, len(rows), avg(0), avg(1),
+            ("%.0f min (%s)" % (top[0]["c_min"], top[0]["player_id"])) if top else "-"))
         if not a.no_upload:
             s3.upload_file(out, bucket, "v2/lineups/%s_clutch.parquet" % season)
 
