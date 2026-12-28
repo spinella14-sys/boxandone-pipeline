@@ -503,12 +503,17 @@ def recap(r, players, plays):
     if ga:
         x = ga[-1]
         kind = "three" if "3pt" in (x["text"] or "").lower() else ("free throw" if x["kind"] == "ft" else "basket")
-        bits.append("%s's go-ahead %s with %s left%s." % (short_name(x["name"]), kind, x["clock"],
-                                                       "" if x["p"] == r["periods"] else " in " + per_label(x["p"])))
+        early = x["p"] < r["periods"] or int(x["clock"].split(":")[0]) >= 1
+        bits.append("%s's go-ahead %s with %s left%s%s." % (short_name(x["name"]), kind, x["clock"],
+                                                         "" if x["p"] == r["periods"] else " in " + per_label(x["p"]),
+                                                         ", and %s never trailed again" % W if early else ""))
     wside = r["winner"]
+    wp_, lp_ = (r["c_home_pts"], r["c_away_pts"]) if wside == "home" else (r["c_away_pts"], r["c_home_pts"])
+    if not ga:
+        bits.append("%s led all of clutch time, outscoring %s %d-%d over it." % (W, Lz, wp_, lp_))
     top = sorted([p for p in players if p["side"] == wside], key=lambda p: -p["pts"])
     wp = r["c_home_pts"] if wside == "home" else r["c_away_pts"]
-    if top and top[0]["pts"] >= 4:
+    if top and top[0]["pts"] >= 3:
         bits.append("%s scored %d of %s's %d clutch points." % (short_name(top[0]["name"]), top[0]["pts"], W, wp))
     miss = [x for x in plays if x["tag"] in ("go-ahead miss", "tying miss") and x["side"] != wside]
     if miss:
