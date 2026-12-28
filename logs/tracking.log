@@ -4998,3 +4998,7 @@ botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint U
       fetched 9 games
   2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
 ===== exit 0 =====
+
+===== tracking 2026-12-28 07:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 21 of 503 games to fetch
+      fetched 21 games

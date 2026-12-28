@@ -2,6 +2,13 @@
 """
 build_rotation.py — who is playing because others are hurt, and who is earning it.
 
+Minutes are ROLE minutes: garbage time is taken out, using the lineup stints
+(2019-20 on) — the fourth quarter with the margin 25+ in its first three
+minutes, 20+ in the next three, or 10+ in the last six (Cleaning the Glass's
+cut-offs), judged from the score when each lineup took the floor. First-half
+minutes, before any coach waves the white flag, are tracked beside them. A game
+whose substitutions don't reconcile falls back to its box-score minutes.
+
 No catch-all metric goes in. The coach's own decisions are the evidence: how
 many minutes each player gets when the rotation is healthy, and how that moves
 when teammates are out. So there's no chicken-and-egg with JARED.
@@ -61,13 +68,70 @@ DELTA = 5.0          # minutes per game that count as a change
 LEAP_UP, LEAP_DOWN = 6.0, 8.0
 USG_DELTA = 4.0      # usage points that count as a change
 PRIOR_N = 15         # games in the "before" comparison
+GARBAGE = ((0, 180, 25), (180, 360, 20), (360, 720, 10))   # 4th-quarter seconds elapsed, margin
+
+
+def stint_minutes(con, season, s3):
+    """sm(player_id, game_id, sec_all, sec_1h, sec_garb, first_in, rel) from the
+    lineup stints, in our game and player ids. False when they can't be read."""
+    if s3 is None:
+        return False
+    try:
+        import build_onoff as BO
+        import export_game_lineups as X
+        import compute_rapm as RP
+        gmap = X.maps()[0]               # NBA game id -> ours
+        pmap = RP.nba_to_ours()          # NBA person id -> ours
+        s3c, bucket = s3
+        path = BO.stints_file(s3c, bucket, season)
+    except Exception as e:
+        print("    (stints unavailable: %s — box-score minutes only)" % str(e).split("\n")[0][:80])
+        return False
+    if not path:
+        print("    (no stints for %s — box-score minutes only)" % season)
+        return False
+    con.execute("CREATE OR REPLACE TEMP TABLE gm (nba_game VARCHAR, game_id VARCHAR)")
+    con.executemany("INSERT INTO gm VALUES (?, ?)", [(str(k), str(v)) for k, v in gmap.items()])
+    con.execute("CREATE OR REPLACE TEMP TABLE idm (nba_id BIGINT, player_id VARCHAR)")
+    con.executemany("INSERT INTO idm VALUES (?, ?)", [(int(k), v) for k, v in pmap.items() if str(k).isdigit()])
+    ov = lambda a, b: "greatest(0, least(end_s, %d) - greatest(start_s, %d))" % (b, a)
+    garb = " + ".join("CASE WHEN abs(m0) >= %d THEN %s ELSE 0 END" % (m, ov(a, b)) for a, b, m in GARBAGE)
+    con.execute("""
+        CREATE OR REPLACE TEMP TABLE sm AS
+        WITH st AS (
+          SELECT * REPLACE (start_s - p0 AS start_s, end_s - p0 AS end_s)
+          FROM (SELECT *, row_number() OVER () AS rn, MIN(start_s) OVER (PARTITION BY game_id, period) AS p0
+                FROM read_parquet(?))),
+        g AS (
+          SELECT *, coalesce(SUM(home_pts - away_pts) OVER (PARTITION BY game_id ORDER BY period, start_s, rn
+                           ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS m0,
+                 bool_and(reliable) OVER (PARTITION BY game_id) AS rel
+          FROM st),
+        s AS (
+          SELECT game_id, period, start_s, seconds, rel,
+                 CASE WHEN period = 4 THEN %s ELSE 0 END AS garb, ids
+          FROM (SELECT *, home_ids AS ids FROM g UNION ALL SELECT *, away_ids FROM g)),
+        p AS (
+          SELECT game_id, CAST(TRIM(x) AS BIGINT) AS nba_id, period, start_s, seconds, garb, rel
+          FROM (SELECT *, UNNEST(string_split(ids, ',')) AS x FROM s) WHERE TRIM(x) <> '')
+        SELECT i.player_id, gm.game_id,
+               SUM(p.seconds) AS sec_all,
+               SUM(p.seconds) FILTER (WHERE p.period <= 2) AS sec_1h,
+               SUM(p.garb) AS sec_garb,
+               MIN(CASE WHEN p.period <= 4 THEN (p.period - 1) * 720 + p.start_s END) / 60.0 AS first_in,
+               bool_and(p.rel) AS rel
+        FROM p JOIN gm ON gm.nba_game = p.game_id JOIN idm i ON i.nba_id = p.nba_id
+        GROUP BY 1, 2""" % garb, [path])
+    n = con.execute("SELECT COUNT(DISTINCT game_id) FROM sm").fetchone()[0]
+    print("    stints: %d games with role minutes" % n)
+    return n > 0
 
 
 def cols(con, view):
     return {c for (c,) in con.execute("SELECT column_name FROM (DESCRIBE SELECT * FROM %s)" % view).fetchall()}
 
 
-def build(con, season, inj, out_dir):
+def build(con, season, inj, out_dir, s3=None):
     bc = cols(con, "all_box")
     pick = lambda *names: next((n for n in names if n in bc), None)
     starter = pick("starter", "is_starter", "started")
@@ -93,13 +157,30 @@ def build(con, season, inj, out_dir):
           AND b.player_id IS NOT NULL""" % (inj, st_sql, num("fga"), num("fta"), num("tov")), [season])
     if not con.execute("SELECT COUNT(*) FROM b").fetchone()[0]:
         return None
+    # role minutes: garbage time out (where the stints reconcile), first half beside
+    if stint_minutes(con, season, s3):
+        con.execute("""
+            CREATE OR REPLACE TEMP TABLE b AS
+            SELECT b.* REPLACE (CASE WHEN sm.rel AND sm.sec_all > 0 AND b.cls = 'played'
+                                     THEN greatest(sm.sec_all - sm.sec_garb, 0) / 60.0 ELSE b.min END AS min),
+                   b.min AS min_box,
+                   CASE WHEN sm.rel AND b.cls = 'played' THEN sm.sec_1h / 60.0
+                        WHEN b.cls = 'coach' THEN 0 END AS min_1h,
+                   CASE WHEN sm.rel AND b.cls = 'played' THEN sm.sec_garb / 60.0 END AS garb,
+                   CASE WHEN sm.rel THEN sm.first_in END AS first_in
+            FROM b LEFT JOIN sm USING (player_id, game_id)""")
+    else:
+        con.execute("""CREATE OR REPLACE TEMP TABLE b AS
+                       SELECT *, min AS min_box, NULL::DOUBLE AS min_1h, NULL::DOUBLE AS garb,
+                              NULL::DOUBLE AS first_in FROM b""")
     # every game of a player's time with a team, so a missing name is an absence
     con.execute("""
         CREATE OR REPLACE TEMP TABLE pg AS
         WITH tg AS (SELECT DISTINCT team_abbr, game_id, game_date FROM b),
              ten AS (SELECT player_id, team_abbr, MIN(game_date) AS d0, MAX(game_date) AS d1 FROM b GROUP BY 1, 2)
         SELECT t.player_id, t.team_abbr, g.game_id, g.game_date,
-               COALESCE(b.cls, 'out') AS cls, COALESCE(b.min, 0) AS min, b.starter,
+               COALESCE(b.cls, 'out') AS cls, COALESCE(b.min, 0) AS min, COALESCE(b.min_box, 0) AS min_box,
+               b.min_1h, b.garb, b.first_in, b.starter,
                COALESCE(b.fga, 0) AS fga, COALESCE(b.fta, 0) AS fta, COALESCE(b.tov, 0) AS tov
         FROM ten t JOIN tg g ON g.team_abbr = t.team_abbr AND g.game_date BETWEEN t.d0 AND t.d1
         LEFT JOIN b ON b.player_id = t.player_id AND b.game_id = g.game_id""")
@@ -141,6 +222,9 @@ def build(con, season, inj, out_dir):
                COUNT(*) FILTER (WHERE cls <> 'out' AND freed >= %d) AS f_g,
                AVG(min) FILTER (WHERE cls <> 'out' AND freed >= %d) AS f_min,
                regr_slope(min, freed) FILTER (WHERE cls <> 'out') AS absorb,
+               AVG(min_1h) FILTER (WHERE cls <> 'out' AND healthy) AS h_1h,
+               SUM(garb) / NULLIF(SUM(min_box) FILTER (WHERE garb IS NOT NULL), 0) AS garb_share,
+               median(first_in) FILTER (WHERE cls = 'played' AND NOT coalesce(starter, false)) AS bench_in,
                COUNT(*) FILTER (WHERE starter AND cls = 'played') AS gs
         FROM g GROUP BY 1, 2""" % (HEAVY_FREED, HEAVY_FREED))
     # understudies: his minutes when a regular teammate is out against when he plays
@@ -188,6 +272,8 @@ def build(con, season, inj, out_dir):
                  COUNT(*) FILTER (WHERE cls = 'out') AS wk_out,
                  COUNT(*) FILTER (WHERE cls = 'coach') AS wk_dnp,
                  AVG(min) FILTER (WHERE cls <> 'out') AS wk_min,
+                 AVG(min_box) FILTER (WHERE cls <> 'out') AS wk_box,
+                 AVG(min_1h) FILTER (WHERE cls <> 'out') AS wk_1h,
                  COUNT(*) FILTER (WHERE cls <> 'out' AND healthy) AS wk_h_g,
                  AVG(min) FILTER (WHERE cls <> 'out' AND healthy) AS wk_h_min,
                  AVG(freed) FILTER (WHERE cls <> 'out') AS wk_freed,
@@ -196,7 +282,7 @@ def build(con, season, inj, out_dir):
           FROM wk GROUP BY 1, 2),
         p AS (
           SELECT player_id, team_abbr,
-                 AVG(min) AS pre_min, COUNT(*) AS pre_g,
+                 AVG(min) AS pre_min, COUNT(*) AS pre_g, AVG(min_box) AS pre_box, AVG(min_1h) AS pre_1h,
                  AVG(min) FILTER (WHERE healthy) AS pre_h_min, COUNT(*) FILTER (WHERE healthy) AS pre_h_g,
                  AVG(CASE WHEN starter AND cls = 'played' THEN 1.0 ELSE 0.0 END) AS pre_gs_rate,
                  SUM(usg * min) FILTER (WHERE usg IS NOT NULL) / NULLIF(SUM(min) FILTER (WHERE usg IS NOT NULL), 0) AS pre_usg
@@ -205,7 +291,7 @@ def build(con, season, inj, out_dir):
           GROUP BY 1, 2),
         o AS (SELECT player_id, team_abbr, COUNT(*) AS out14 FROM pre
               WHERE cls = 'out' AND game_date >= ? GROUP BY 1, 2)
-        SELECT w.*, p.pre_min, p.pre_g, p.pre_h_min, p.pre_h_g, p.pre_gs_rate, p.pre_usg, COALESCE(o.out14, 0) AS out14
+        SELECT w.*, p.pre_min, p.pre_g, p.pre_box, p.pre_1h, p.pre_h_min, p.pre_h_g, p.pre_gs_rate, p.pre_usg, COALESCE(o.out14, 0) AS out14
         FROM w LEFT JOIN p USING (player_id, team_abbr) LEFT JOIN o USING (player_id, team_abbr)
         WHERE w.wk_g >= 2""" % PRIOR_N, [week_start - timedelta(days=14)]).fetchall()
     wcols = [x[0] for x in con.description]
@@ -235,8 +321,12 @@ def build(con, season, inj, out_dir):
         usg_delta = (d["wk_usg"] - d["pre_usg"]) if (d["wk_usg"] is not None and d["pre_usg"] is not None) else None
         lp = leap.get((d["player_id"], d["team_abbr"]), {})
         leap_games = set().union(*lp.values()) if lp else set()
+        box_delta = (d["wk_box"] or 0) - (d["pre_box"] or 0)
+        h1_delta = (d["wk_1h"] - d["pre_1h"]) if (d["wk_1h"] is not None and d["pre_1h"] is not None) else None
         cls, note = None, None
-        if (delta >= DELTA or gs_delta >= 2) and d["out14"] >= 2 and d["wk_out"] == 0:
+        if box_delta >= DELTA and delta < 3:
+            cls, note = "garbage", "box minutes +%.0f, role minutes +%.0f: the extra came in garbage time" % (box_delta, delta)
+        elif (delta >= DELTA or gs_delta >= 2) and d["out14"] >= 2 and d["wk_out"] == 0:
             cls, note = "back", "back from %d missed games" % d["out14"]
         elif delta >= DELTA or gs_delta >= 2:
             if len(leap_games) >= 2:
@@ -261,7 +351,9 @@ def build(con, season, inj, out_dir):
             note = "usage %.1f → %.1f" % (d["pre_usg"], d["wk_usg"])
         if not cls:
             continue
-        d.update(cls=cls, note=note, delta=delta, h_delta=h_delta, gs_delta=gs_delta, usg_delta=usg_delta,
+        if h1_delta is not None and cls not in ("garbage", "usage_up", "usage_down"):
+            note = ((note + " · ") if note else "") + "1st half %+.1f" % h1_delta
+        d.update(cls=cls, note=note, delta=delta, box_delta=box_delta, h1_delta=h1_delta, h_delta=h_delta, gs_delta=gs_delta, usg_delta=usg_delta,
                  week_start=str(week_start), week_end=str(week_end), season=season,
                  leap_games=len(leap_games))
         weekly.append(d)
@@ -300,7 +392,7 @@ def main():
         inj = "(SELECT NULL::VARCHAR AS player_id, NULL::DATE AS game_date, NULL::VARCHAR AS status WHERE FALSE)"
     with tempfile.TemporaryDirectory() as tmp:
         for s in seasons:
-            got = build(con, s, inj, tmp)
+            got = build(con, s, inj, tmp, (s3, bucket))
             if not got:
                 print("  %s: no regular-season games" % s)
                 continue
