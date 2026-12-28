@@ -1,7 +1,3 @@
-4132.2s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
-4132.2s       active lists: 0 new games read (303 this season)
-4132.2s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 93 days
-4132.2s  $ ingest_injuries.py daily
 4166.0s     2026-11-30: 1 reports read, 7/7 games, 72 rows, latest 11/30/26 11:45 PM
 4166.0s       2026-12-01: no games
 4166.0s       loaded 1 days, 72 rows (72 now held for them); 0 players' histories changed
@@ -4996,5 +4992,9 @@ already ran today — nothing to do
 ===== exit 0 =====
 
 ===== hourly 2026-12-28 08:52:41 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-28 09:37:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
 already ran today — nothing to do
 ===== exit 0 =====

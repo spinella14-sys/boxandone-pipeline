@@ -778,6 +778,9 @@ def main():
                     # Final 5: last night's clutch games, recapped (dashboard + League Studies)
                     if not run(log, ["build_final5.py", "build", "--seasons", season]):
                         log("Final 5 build failed — the rest of the night carries on")
+                    # usage barometers: player Usage tabs and the Usage & defense study
+                    if not run(log, ["build_usage.py", "build", "--seasons", season]):
+                        log("usage build failed — the rest of the night carries on")
                     if new_games:
                         ok &= run(log, ["export_game_lineups.py", "build",
                                         "--games", ",".join(new_games)])
