@@ -1,9 +1,3 @@
-      200/1311
-      250/1311
-      fetched 276 games
-  time's up — the next run carries on from here
-  2015-16: 1316 games with tracking, 34754 player-games, 0 matchup pairs, 1316 game pages written, 1095 player-games without our id
-  2014-15: 276 games with tracking, 7104 player-games, 0 matchup pairs, 276 game pages written, 0 player-games without our id
 ===== exit 0 =====
 
 ===== tracking 2026-11-15 16:19:55 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
@@ -5002,3 +4996,5 @@ botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint U
 ===== tracking 2026-12-28 07:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
   2026-27: 21 of 503 games to fetch
       fetched 21 games
+  2026-27: 503 games with tracking, 13728 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====

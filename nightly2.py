@@ -775,6 +775,9 @@ def main():
                     # clutch minutes (last five minutes, within five), from the same stints
                     if not run(log, ["build_clutch.py", "build", "--seasons", season]):
                         log("clutch build failed — the rest of the night carries on")
+                    # Final 5: last night's clutch games, recapped (dashboard + League Studies)
+                    if not run(log, ["build_final5.py", "build", "--seasons", season]):
+                        log("Final 5 build failed — the rest of the night carries on")
                     if new_games:
                         ok &= run(log, ["export_game_lineups.py", "build",
                                         "--games", ",".join(new_games)])
