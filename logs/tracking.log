@@ -1,364 +1,3 @@
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 142, in __call__
-    return self._execute_main(kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 165, in _execute_main
-    return_value = self._main(**kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/upload.py", line 796, in _main
-    client.put_object(Bucket=bucket, Key=key, Body=body, **extra_args)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
-    return self._make_api_call(operation_name, kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1078, in _make_api_call
-    raise error_class(parsed_response, operation_name)
-botocore.exceptions.ClientError: An error occurred (RequestTimeTooSkewed) when calling the PutObject operation: The difference between the request time and the server's time is too large.
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 465, in <module>
-    main()
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 453, in main
-    cmd_daily(a.minutes)
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 431, in cmd_daily
-    cmd_build([cur], only_games=after - before)
-  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 358, in cmd_build
-    s3.upload_file(path, bucket, "v2/tracking/%s/%s.parquet" % (season, name))
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
-    return func(*args, **kwargs)
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/inject.py", line 175, in upload_file
-    return transfer.upload_file(
-  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/transfer.py", line 458, in upload_file
-    raise S3UploadFailedError(
-boto3.exceptions.S3UploadFailedError: Failed to upload /Users/adamspinella/boxandone/data/game_tracking/2026-27_players_game.parquet to box-and-one-stats/v2/tracking/2026-27/players_game.parquet: An error occurred (RequestTimeTooSkewed) when calling the PutObject operation: The difference between the request time and the server's time is too large.
-===== exit 1 =====
-
-===== tracking 2026-11-12 22:09:38 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 195 games to fetch
-      fetched 8 games
-  2026-27: 195 games with tracking, 5851 player-games, 39890 matchup pairs, 0 game pages written, 12 player-games without our id
-  2016-17: 519 of 1309 games to fetch
-      50/519
-      100/519
-      150/519
-      fetched 150 games
-  time's up — the next run carries on from here
-  2016-17: 940 games with tracking, 24088 player-games, 0 matchup pairs, 940 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-12 23:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 195 games to fetch
-      fetched 8 games
-  2026-27: 195 games with tracking, 5851 player-games, 39890 matchup pairs, 0 game pages written, 12 player-games without our id
-  2016-17: 369 of 1309 games to fetch
-      50/369
-      100/369
-      fetched 146 games
-  time's up — the next run carries on from here
-  2016-17: 1086 games with tracking, 27859 player-games, 0 matchup pairs, 1086 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 00:20:47 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 195 games to fetch
-      defense 0022600189: Failed to perform, curl: (28) Connection timed out after 942
-      defense 0012600012: Failed to perform, curl: (28) Connection timed out after 287
-      fetched 8 games
-  2026-27: 195 games with tracking, 5851 player-games, 39890 matchup pairs, 0 game pages written, 12 player-games without our id
-  2016-17: 223 of 1309 games to fetch
-      fetched 5 games
-  time's up — the next run carries on from here
-  2016-17: 1091 games with tracking, 27987 player-games, 0 matchup pairs, 1091 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 08:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 12 of 199 games to fetch
-      fetched 12 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 4 game pages written, 13 player-games without our id
-  2016-17: 218 of 1309 games to fetch
-      50/218
-      100/218
-      150/218
-      fetched 150 games
-  time's up — the next run carries on from here
-  2016-17: 1241 games with tracking, 31847 player-games, 0 matchup pairs, 1241 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 09:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2016-17: 68 of 1309 games to fetch
-      fetched 3 games
-  time's up — the next run carries on from here
-  2016-17: 1244 games with tracking, 31925 player-games, 0 matchup pairs, 1244 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 11:08:41 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2016-17: 65 of 1309 games to fetch
-      50/65
-      fetched 65 games
-  2015-16: 1316 of 1316 games to fetch
-      50/1316
-      fetched 82 games
-  time's up — the next run carries on from here
-  2016-17: 1309 games with tracking, 33610 player-games, 0 matchup pairs, 1309 game pages written, 0 player-games without our id
-  2015-16: 82 games with tracking, 2132 player-games, 0 matchup pairs, 82 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 12:09:30 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      matchups 0012600066: Failed to perform, curl: (28) Operation timed out after 1006
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 1234 of 1316 games to fetch
-      fetched 0 games
-  time's up — the next run carries on from here
-  2015-16: 82 games with tracking, 2132 player-games, 0 matchup pairs, 82 game pages written, 0 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 14:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 1234 of 1316 games to fetch
-      50/1234
-      100/1234
-      150/1234
-      fetched 151 games
-  time's up — the next run carries on from here
-  2015-16: 233 games with tracking, 6103 player-games, 0 matchup pairs, 233 game pages written, 125 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 15:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 1083 of 1316 games to fetch
-      50/1083
-      100/1083
-      fetched 143 games
-  time's up — the next run carries on from here
-  2015-16: 376 games with tracking, 9873 player-games, 0 matchup pairs, 376 game pages written, 253 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 16:07:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      track 0012600009: HTTP 500
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 940 of 1316 games to fetch
-      hustle 0021500930: Failed to perform, curl: (28) Operation timed out after 1068
-      fetched 11 games
-  time's up — the next run carries on from here
-  2015-16: 387 games with tracking, 10161 player-games, 0 matchup pairs, 387 game pages written, 263 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 17:17:20 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 929 of 1316 games to fetch
-      50/929
-      fetched 54 games
-  time's up — the next run carries on from here
-  2015-16: 441 games with tracking, 11574 player-games, 0 matchup pairs, 441 game pages written, 311 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 18:13:57 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 875 of 1316 games to fetch
-      hustle 0021500865: Failed to perform, curl: (28) Operation timed out after 9919
-      fetched 12 games
-  time's up — the next run carries on from here
-  2015-16: 453 games with tracking, 11886 player-games, 0 matchup pairs, 453 game pages written, 322 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-13 22:07:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      defense 0012600012: Failed to perform, curl: (28) Operation timed out after 8951
-      defense 0012600066: Failed to perform, curl: (28) Connection timed out after 978
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 863 of 1316 games to fetch
-      fetched 1 games
-  time's up — the next run carries on from here
-  2015-16: 454 games with tracking, 11913 player-games, 0 matchup pairs, 454 game pages written, 323 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 04:20:42 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 862 of 1316 games to fetch
-      hustle 0021500856: Failed to perform, curl: (28) Connection timed out after 105
-      fetched 6 games
-  time's up — the next run carries on from here
-  2015-16: 460 games with tracking, 12070 player-games, 0 matchup pairs, 460 game pages written, 329 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 07:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 856 of 1316 games to fetch
-      50/856
-      100/856
-      150/856
-      fetched 153 games
-  time's up — the next run carries on from here
-  2015-16: 613 games with tracking, 16091 player-games, 0 matchup pairs, 613 game pages written, 465 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 08:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      track 0012600067: Failed to perform, curl: (28) Resolving timed out after 9079
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 703 of 1316 games to fetch
-      50/703
-      100/703
-      150/703
-      fetched 154 games
-  time's up — the next run carries on from here
-  2015-16: 767 games with tracking, 20163 player-games, 0 matchup pairs, 767 game pages written, 604 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 10:20:54 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  stats.nba.com unreachable — nothing to do here
-===== exit 0 =====
-
-===== tracking 2026-11-14 11:12:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 549 of 1316 games to fetch
-      fetched 5 games
-  time's up — the next run carries on from here
-  2015-16: 772 games with tracking, 20293 player-games, 0 matchup pairs, 772 game pages written, 609 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 12:09:47 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 544 of 1316 games to fetch
-      track 0021500544: Failed to perform, curl: (28) Operation timed out after 2173
-      hustle 0021500535: Failed to perform, curl: (28) Connection timed out after 674
-      fetched 17 games
-  time's up — the next run carries on from here
-  2015-16: 789 games with tracking, 20736 player-games, 0 matchup pairs, 789 game pages written, 622 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 13:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 527 of 1316 games to fetch
-      hustle 0021500511: Failed to perform, curl: (28) Operation timed out after 4000
-      50/527
-      100/527
-      fetched 137 games
-  time's up — the next run carries on from here
-  2015-16: 926 games with tracking, 24366 player-games, 0 matchup pairs, 926 game pages written, 738 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 14:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 390 of 1316 games to fetch
-      50/390
-      100/390
-      150/390
-      fetched 157 games
-  time's up — the next run carries on from here
-  2015-16: 1083 games with tracking, 28532 player-games, 0 matchup pairs, 1083 game pages written, 882 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 15:22:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      track 0012600012: Failed to perform, curl: (28) Operation timed out after 1046
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 233 of 1316 games to fetch
-      fetched 0 games
-  time's up — the next run carries on from here
-  2015-16: 1083 games with tracking, 28532 player-games, 0 matchup pairs, 1083 game pages written, 882 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 22:07:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 233 of 1316 games to fetch
-      50/233
-      100/233
-      fetched 149 games
-  time's up — the next run carries on from here
-  2015-16: 1232 games with tracking, 32507 player-games, 0 matchup pairs, 1232 game pages written, 1021 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-14 23:19:53 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      track 0012600029: Failed to perform, curl: (28) Resolving timed out after 9609
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 84 of 1316 games to fetch
-      track 0021500083: Failed to perform, curl: (28) Connection timed out after 664
-      fetched 8 games
-  time's up — the next run carries on from here
-  2015-16: 1240 games with tracking, 32722 player-games, 0 matchup pairs, 1240 game pages written, 1029 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-15 08:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      track 0012600027: Failed to perform, curl: (28) Connection timed out after 400
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 76 of 1316 games to fetch
-      track 0021500077: Failed to perform, curl: (28) Connection timed out after 400
-      50/76
-      fetched 57 games
-  time's up — the next run carries on from here
-  2015-16: 1297 games with tracking, 34247 player-games, 0 matchup pairs, 1297 game pages written, 1079 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-15 11:19:16 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      track 0022600189: Failed to perform, curl: (28) Resolving timed out after 9660
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 19 of 1316 games to fetch
-      fetched 8 games
-  time's up — the next run carries on from here
-  2015-16: 1305 games with tracking, 34462 player-games, 0 matchup pairs, 1305 game pages written, 1086 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-15 14:07:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 11 of 1316 games to fetch
-      track 0021500015: Failed to perform, curl: (28) Operation timed out after 9321
-      fetched 4 games
-  time's up — the next run carries on from here
-  2015-16: 1309 games with tracking, 34568 player-games, 0 matchup pairs, 1309 game pages written, 1089 player-games without our id
-===== exit 0 =====
-
-===== tracking 2026-11-15 15:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
-  2015-16: 7 of 1316 games to fetch
-      fetched 7 games
-  2014-15: 1311 of 1311 games to fetch
-      50/1311
-      100/1311
-      150/1311
       200/1311
       250/1311
       fetched 276 games
@@ -4997,4 +4636,365 @@ _duckdb.IOException: IO Error: Could not set lock on file "/Users/adamspinella/b
   2026-27: 8 of 478 games to fetch
       fetched 8 games
   2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 07:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 08:13:31 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      defense 0012600009: Failed to perform, curl: (28) Connection timed out after 934
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 10:14:01 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 12:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 13:20:30 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      track 0012600009: Failed to perform, curl: (28) Operation timed out after 9373
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 14:16:51 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      matchups 0012600009: Failed to perform, curl: (28) Operation timed out after 8103
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 15:16:47 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      track 0022600435: Failed to perform, curl: (28) Operation timed out after 5616
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 16:13:42 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 17:07:00 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      track 0012600027: Failed to perform, curl: (28) Connection timed out after 570
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 19:21:46 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      matchups 0012600012: Failed to perform, curl: (28) Operation timed out after 4804
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 20:15:12 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 21:07:40 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 22:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-25 23:07:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 00:08:41 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 01:09:41 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 02:12:09 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 03:10:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 04:19:27 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 05:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      fetched 8 games
+  2026-27: 478 games with tracking, 13151 player-games, 95867 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-26 06:16:31 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 8 of 478 games to fetch
+      track 0012600026: Failed to perform, curl: (28) Connection timed out after 103
+      matchups 0012600066: Failed to perform, curl: (28) Operation timed out after 1039
+      fetched 8 games
+Traceback (most recent call last):
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/connection.py", line 72, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py", line 953, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 477, in send
+    urllib_response = conn.urlopen(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 802, in urlopen
+    retries = retries.increment(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/util/retry.py", line 527, in increment
+    raise six.reraise(type(error), error, _stacktrace)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/packages/six.py", line 770, in reraise
+    raise value
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 716, in urlopen
+    httplib_response = self._make_request(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 404, in _make_request
+    self._validate_conn(conn)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connectionpool.py", line 1061, in _validate_conn
+    conn.connect()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 363, in connect
+    self.sock = conn = self._new_conn()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/urllib3/connection.py", line 186, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <botocore.awsrequest.AWSHTTPSConnection object at 0x13cb50b20>: Failed to establish a new connection: [Errno 8] nodename nor servname provided, or not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 465, in <module>
+    main()
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 453, in main
+    cmd_daily(a.minutes)
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 431, in cmd_daily
+    cmd_build([cur], only_games=after - before)
+  File "/Users/adamspinella/boxandone/ingest_game_tracking.py", line 358, in cmd_build
+    s3.upload_file(path, bucket, "v2/tracking/%s/%s.parquet" % (season, name))
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/inject.py", line 175, in upload_file
+    return transfer.upload_file(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/boto3/s3/transfer.py", line 452, in upload_file
+    future.result()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 111, in result
+    return self._coordinator.result()
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/futures.py", line 287, in result
+    raise self._exception
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 142, in __call__
+    return self._execute_main(kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/tasks.py", line 165, in _execute_main
+    return_value = self._main(**kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/s3transfer/upload.py", line 796, in _main
+    client.put_object(Bucket=bucket, Key=key, Body=body, **extra_args)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1060, in _make_api_call
+    http, parsed_response = self._make_request(
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/client.py", line 1084, in _make_request
+    return self._endpoint.make_request(operation_model, request_dict)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 119, in make_request
+    return self._send_request(request_dict, operation_model)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 229, in _send_request
+    raise exception
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 279, in _do_get_response
+    http_response = self._send(request)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/endpoint.py", line 383, in _send
+    return self.http_session.send(request)
+  File "/Users/adamspinella/Library/Python/3.9/lib/python/site-packages/botocore/httpsession.py", line 506, in send
+    raise EndpointConnectionError(endpoint_url=request.url, error=e)
+botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint URL: "https://de63a0ec50363ea1ffcc3504ece7a5b8.r2.cloudflarestorage.com/box-and-one-stats/v2/tracking/2026-27/players_game.parquet"
+===== exit 1 =====
+
+===== tracking 2026-12-26 16:08:13 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 17:09:12 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 18:10:11 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 19:11:10 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 20:12:07 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 21:13:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 22:14:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-26 23:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 13 of 483 games to fetch
+      fetched 13 games
+  2026-27: 483 games with tracking, 13281 player-games, 96667 matchup pairs, 4 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 00:07:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 483 games to fetch
+      fetched 9 games
+  2026-27: 483 games with tracking, 13281 player-games, 96667 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 03:15:56 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 04:21:32 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 05:15:35 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 483 games to fetch
+      track 0022600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      track 0022600012: Failed to perform, curl: (6) Could not resolve host: stats.n
+      fetched 9 games
+  2026-27: 483 games with tracking, 13281 player-games, 96667 matchup pairs, 0 game pages written, 34 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 07:07:02 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 17 of 491 games to fetch
+      fetched 17 games
+  2026-27: 491 games with tracking, 13416 player-games, 96667 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 08:23:29 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 09:16:25 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 10:07:08 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 11:12:07 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 12:08:39 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 13:16:34 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 14:19:51 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 15:18:21 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 16:08:27 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  stats.nba.com unreachable — nothing to do here
+===== exit 0 =====
+
+===== tracking 2026-12-27 17:07:35 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 17 of 491 games to fetch
+      track 0022600439: Failed to perform, curl: (28) Connection timed out after 348
+      matchups 0022600439: Failed to perform, curl: (28) Operation timed out after 9991
+      matchups 0022600442: Failed to perform, curl: (28) Connection timed out after 944
+      defense 0022600440: Failed to perform, curl: (28) Connection timed out after 548
+      defense 0012600029: Failed to perform, curl: (28) Operation timed out after 9017
+      matchups 0012600067: Failed to perform, curl: (28) Operation timed out after 1361
+      fetched 17 games
+  2026-27: 491 games with tracking, 13479 player-games, 98279 matchup pairs, 7 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 21:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 10 of 491 games to fetch
+      fetched 10 games
+  2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 1 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 22:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 491 games to fetch
+      fetched 9 games
+  2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-27 23:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 491 games to fetch
+      fetched 9 games
+  2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-28 00:12:31 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 491 games to fetch
+      defense 0012600029: Failed to perform, curl: (28) Connection timed out after 100
+      matchups 0012600026: Failed to perform, curl: (28) Operation timed out after 1039
+      fetched 9 games
+  2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-28 05:13:23 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 491 games to fetch
+      track 0022600012: Failed to perform, curl: (28) Connection timed out after 930
+      fetched 9 games
+  2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-28 06:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 9 of 491 games to fetch
+      fetched 9 games
+  2026-27: 491 games with tracking, 13485 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
 ===== exit 0 =====

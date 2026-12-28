@@ -122,7 +122,57 @@ def survivor_of(a, b):
     return (a, b) if a["pid"] < b["pid"] else (b, a)
 
 
-def plan_onfile(onfile, review):
+NBA_SAFE_FILES = ("college.parquet", "injuries.parquet")
+BOOKKEEPING = {"player_aliases", "player_identifiers", "player_bio", "staging_players", "staging_queue"}
+
+
+def anchors(db_path, s3, bucket, pids):
+    """What each record carries that a merge can't move: NBA box-score rows (the 29
+    archived seasons on R2 hold the id too), NBA files on R2, or scouting rows in
+    Supabase. A record with any of these must be the one that stays."""
+    import duckdb
+    out = {p: {"anchor": [], "rows": 0} for p in pids}
+    if not pids:
+        return out
+    con = duckdb.connect(db_path, read_only=True)
+    cols = con.execute("""
+        SELECT c.table_name, c.column_name FROM information_schema.columns c
+        JOIN information_schema.tables t ON t.table_name = c.table_name AND t.table_schema = c.table_schema
+        WHERE c.table_schema = 'main' AND t.table_type = 'BASE TABLE' AND c.data_type = 'VARCHAR'
+          AND c.column_name IN %s""" % (ID_COLS,)).fetchall()
+    for t, c in cols:
+        if t in SKIP_TABLES or t in BOOKKEEPING:
+            continue
+        for pid, n in con.execute('SELECT "%s", COUNT(*) FROM "%s" WHERE "%s" IN (SELECT unnest(?::VARCHAR[])) GROUP BY 1'
+                                  % (c, t, c), [sorted(pids)]).fetchall():
+            out[pid]["rows"] += n
+            if t == "player_game_box":
+                out[pid]["anchor"].append("%d NBA box-score rows" % n)
+    con.close()
+    for pid in pids:
+        files = [k.rsplit("/", 1)[-1] for k in r2_keys_for(s3, bucket, pid) if k.startswith("v2/players/")]
+        nba = [f for f in files if f not in NBA_SAFE_FILES]
+        if nba:
+            out[pid]["anchor"].append("NBA files on R2 (%s)" % ", ".join(sorted(nba)))
+    try:
+        spec = supabase("GET", "")
+        if spec:
+            for t, d in (spec.get("definitions") or {}).items():
+                if t in ("players", "position_unset") or "player_id" not in (d.get("properties") or {}):
+                    continue
+                try:
+                    rows = supabase("GET", "%s?select=player_id&player_id=in.(%s)" % (t, ",".join(sorted(pids)))) or []
+                except Exception:
+                    continue
+                for pid, n in Counter(r["player_id"] for r in rows).items():
+                    out[pid]["anchor"].append("%d Supabase %s rows" % (n, t))
+    except Exception as e:
+        for pid in pids:
+            out[pid]["anchor"].append("Supabase unreadable (%s) — treated as held" % str(e)[:40])
+    return out
+
+
+def plan_onfile(onfile, review, weight=None):
     merges, notes = [], []
     taken = set()
     for p in D.onfile_duplicates(onfile):
@@ -131,13 +181,27 @@ def plan_onfile(onfile, review):
         auto = p["evidence"] in ("same NBA.com id", "same birthdate")
         if dec == "N" or not (auto or dec == "Y"):
             continue
-        keep, drop = survivor_of(a, b)
+        wa = (weight or {}).get(a["pid"], {"anchor": [], "rows": 0})
+        wb = (weight or {}).get(b["pid"], {"anchor": [], "rows": 0})
+        if wa["anchor"] and wb["anchor"]:
+            notes.append("%s / %s %s: both records carry history (%s | %s) — left for a hand merge"
+                         % (a["pid"], b["pid"], a["name"], "; ".join(wa["anchor"]), "; ".join(wb["anchor"])))
+            continue
+        if wa["anchor"] or wb["anchor"]:
+            keep, drop = (a, b) if wa["anchor"] else (b, a)
+            why_keep = "; ".join((wa if wa["anchor"] else wb)["anchor"])
+        elif wa["rows"] != wb["rows"]:
+            keep, drop = (a, b) if wa["rows"] > wb["rows"] else (b, a)
+            why_keep = "%d data rows vs %d" % (max(wa["rows"], wb["rows"]), min(wa["rows"], wb["rows"]))
+        else:
+            keep, drop = survivor_of(a, b)
+            why_keep = "NBA.com id" if real_nba(keep) else "older record"
         if keep["pid"] in taken or drop["pid"] in taken:
             notes.append("skipped %s / %s: one of them is already in another merge this run" % (keep["pid"], drop["pid"]))
             continue
         taken |= {keep["pid"], drop["pid"]}
         merges.append({"merged": drop["pid"], "survivor": keep["pid"], "name": keep["name"],
-                       "why": p["evidence"] if auto else "reviewed: Y"})
+                       "why": p["evidence"] if auto else "reviewed: Y", "keep_because": why_keep})
     return {"merges": merges, "notes": notes}
 
 
@@ -426,12 +490,22 @@ def evaluate(tmp):
     return D.build(*data)
 
 
+def make_plan(stage, tmp, review, s3, bucket):
+    onfile, college = evaluate(tmp)
+    if stage == "college":
+        return plan_college(onfile, college, review)
+    pairs = D.onfile_duplicates(onfile)
+    ids = {p["player_a"] for p in pairs} | {p["player_b"] for p in pairs}
+    return plan_onfile(onfile, review, anchors(os.path.join(tmp, "db.duckdb"), s3, bucket, ids))
+
+
 def report(stage, plan, w, skipped, path, extra=()):
     lines = ["COLLEGE MATCHING — %s, %s" % (stage.upper(), datetime.now().strftime("%Y-%m-%d %H:%M")), ""]
     if stage == "onfile":
         lines.append("Players entered twice, merged: %d" % len(plan["merges"]))
         for m in plan["merges"]:
-            lines.append("   %s  ->  %s  %s   (%s)" % (m["merged"], m["survivor"], m["name"], m["why"]))
+            lines.append("   %s  ->  %s  %s   (%s; keeps %s: %s)" % (m["merged"], m["survivor"], m["name"], m["why"],
+                                                                    m["survivor"], m.get("keep_because", "")))
     else:
         lines += ["Wrong links undone:        %d" % len(plan["unlinks"]),
                   "College-only merged:       %d" % len(plan["merges"]),
@@ -470,8 +544,7 @@ def cmd_stage(stage, go):
 
     if not go:
         with tempfile.TemporaryDirectory() as tmp:
-            onfile, college = evaluate(tmp)
-            plan = plan_onfile(onfile, review) if stage == "onfile" else plan_college(onfile, college, review)
+            plan = make_plan(stage, tmp, review, s3, bucket)
             scratch = os.path.join(tmp, "rehearsal.duckdb")
             shutil.copy(os.path.join(tmp, "db.duckdb"), scratch)      # the copy the plan was made from
             con = duckdb.connect(scratch)
@@ -497,8 +570,7 @@ def cmd_stage(stage, go):
         s3.copy_object(Bucket=bucket, CopySource={"Bucket": bucket, "Key": DB_KEY}, Key="%s/%s/boxandone.duckdb" % (RUNS, run))
         say("backup: %s/%s/boxandone.duckdb" % (RUNS, run))
         with tempfile.TemporaryDirectory() as tmp:
-            onfile, college = evaluate(tmp)
-        plan = plan_onfile(onfile, review) if stage == "onfile" else plan_college(onfile, college, review)
+            plan = make_plan(stage, tmp, review, s3, bucket)
         con = duckdb.connect(N.DB_PATH)
         w, skipped = execute(con, R.next_ids, stage, plan)
         retired = [a["merged"] for a in w.actions if a["do"] == "merge"]
@@ -534,7 +606,9 @@ def cmd_stage(stage, go):
     save_meta([])            # written at once, so a restore works even if a later step fails
     keys = []
     for pid in retired + (unlinked if stage == "college" else []):
-        keys += [k for k in r2_keys_for(s3, bucket, pid) if pid in retired or k.endswith("/college.parquet")]
+        keys += [k for k in r2_keys_for(s3, bucket, pid)
+                 if (k.startswith("v2/gleague/") and pid in retired) or k.rsplit("/", 1)[-1] in
+                 (NBA_SAFE_FILES if pid in retired else ("college.parquet",))]
     save_meta(keys)          # before removing anything: the restore knows what to put back
     stash_and_remove(s3, bucket, run, keys)
     n_sb, sb_notes = supabase_retire(s3, bucket, run, retired)

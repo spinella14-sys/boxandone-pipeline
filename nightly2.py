@@ -772,6 +772,9 @@ def main():
                     ok &= run(log, ["build_lineups.py", "build", "--seasons", season])
                     # on/off totals for both teams, for the team-impact columns
                     ok &= run(log, ["build_onoff.py", "build", "--seasons", season])
+                    # clutch minutes (last five minutes, within five), from the same stints
+                    if not run(log, ["build_clutch.py", "build", "--seasons", season]):
+                        log("clutch build failed — the rest of the night carries on")
                     if new_games:
                         ok &= run(log, ["export_game_lineups.py", "build",
                                         "--games", ",".join(new_games)])
