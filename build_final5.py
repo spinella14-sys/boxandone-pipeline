@@ -509,7 +509,9 @@ def recap(r, players, plays):
                                                          ", and %s never trailed again" % W if early else ""))
     wside = r["winner"]
     wp_, lp_ = (r["c_home_pts"], r["c_away_pts"]) if wside == "home" else (r["c_away_pts"], r["c_home_pts"])
-    if not ga:
+    if not ga and r["clutch_sec"] < 120:
+        bits.append("%s got within five for only %s of the final five minutes." % (Lz, clock(r["clutch_sec"])))
+    elif not ga:
         bits.append("%s led all of clutch time, outscoring %s %d-%d over it." % (W, Lz, wp_, lp_))
     top = sorted([p for p in players if p["side"] == wside], key=lambda p: -p["pts"])
     wp = r["c_home_pts"] if wside == "home" else r["c_away_pts"]

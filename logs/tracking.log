@@ -1,10 +1,3 @@
-===== exit 0 =====
-
-===== tracking 2026-11-15 16:19:55 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
-  2026-27: 8 of 199 games to fetch
-      defense 0012600009: Failed to perform, curl: (28) Connection timed out after 899
-      fetched 8 games
-  2026-27: 199 games with tracking, 5956 player-games, 40699 matchup pairs, 0 game pages written, 13 player-games without our id
   2014-15: 1035 of 1311 games to fetch
       fetched 6 games
   time's up — the next run carries on from here
@@ -4995,6 +4988,13 @@ botocore.exceptions.EndpointConnectionError: Could not connect to the endpoint U
 
 ===== tracking 2026-12-28 07:07:05 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
   2026-27: 21 of 503 games to fetch
+      fetched 21 games
+  2026-27: 503 games with tracking, 13728 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
+===== exit 0 =====
+
+===== tracking 2026-12-28 08:07:04 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+  2026-27: 21 of 503 games to fetch
+      matchups 0022600457: Failed to perform, curl: (28) Connection timed out after 900
       fetched 21 games
   2026-27: 503 games with tracking, 13728 player-games, 98279 matchup pairs, 0 game pages written, 35 player-games without our id
 ===== exit 0 =====

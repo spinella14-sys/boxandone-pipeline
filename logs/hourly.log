@@ -1,11 +1,3 @@
-4025.0s  $ ingest_gleague.py run --season 2026-27 --only-new
-4044.7s     2026-27 schedule: 776 games, 131 final — regular 558, showcase 1, tipoff 217
-4044.7s       2026-27: nothing to fetch
-4044.7s       2026-27: nothing to parse
-4044.7s       2026-27: 0 new G League games
-4044.7s  $ ingest_twoway.py run --season 2026-27
-4132.2s     transactions: 1265 on the page (9 new) — rights_trade 218, returned 205, gl_waive 146, assign 102, allocate 100, recall 95, twoway_sign 95, draft 73, tryout 70, pool_claim 66, twoway_end 38, gl_trade 17, gl_terminate 13, call_up 12, deactivate 6, return_from_callup 4, gl_claim 4, deallocate 1; 1027 of 1274 this season matched to a player
-4132.2s       player movement: 10151 rows (0 new) back to 2015-07-01; 9584 matched to a player by NBA id
 4132.2s       two-way list: 90 players on 30 NBA teams; 88 matched to a player, 90 to an NBA team
 4132.2s       active lists: 0 new games read (303 this season)
 4132.2s       tracker: 90 two-way players, 0 teams with an open slot, 0 within 5 games of the limit, 2 with no active count (unmatched); deadline in 93 days
@@ -4997,4 +4989,12 @@ before 6am — waiting for the morning
  453.1s    rosters: 528 players as of 2026-12-28
  453.4s  pushing database (350 MB)
  569.3s  done (ok)
+===== exit 0 =====
+
+===== hourly 2026-12-28 07:37:03 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
+===== exit 0 =====
+
+===== hourly 2026-12-28 08:52:41 EST (/Library/Developer/CommandLineTools/usr/bin/python3) =====
+already ran today — nothing to do
 ===== exit 0 =====
