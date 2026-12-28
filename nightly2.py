@@ -790,6 +790,9 @@ def main():
                     ok &= run(log, ["compute_shotq.py", "build", "--seasons", season])
                     # MIN% and the qualifying pool every ranking uses
                     ok &= run(log, ["export_availability.py", "--seasons", season])
+                    # rotation watch: healthy-game minutes, injury fill-ins, leapfrogs (Monday report)
+                    if not run(log, ["build_rotation.py", "--seasons", season]):
+                        log("rotation build failed — the rest of the night carries on")
                     # Win Shares; box score plus luck-adjusted on/off (PIPM-style)
                     ok &= run(log, ["compute_ws.py", "build", "--seasons", season])
                     ok &= run(log, ["compute_pipm.py", "build", "--seasons", season])
